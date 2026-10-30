@@ -1,6 +1,6 @@
-import { Meta, StoryFn } from '@storybook/react'
-import { fn } from '@storybook/test'
+import { Meta, StoryFn } from '@storybook/react-webpack5'
 import React from 'react'
+import { fn } from 'storybook/test'
 
 import { Button } from '../button'
 import { CapUIIcon, Icon } from '../icon'
