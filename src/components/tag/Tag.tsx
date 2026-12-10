@@ -86,9 +86,8 @@ export const Tag: React.FC<TagProps> & SubComponents = ({
   as,
   ...rest
 }) => {
-  const hasCloseButton = !!onRemove
+  const hasCloseButton = !!onRemove && as !== 'button'
   const tagLabel = jsxInnerText(children)
-  const [isFocused, setIsFocused] = React.useState<boolean>(false)
 
   const renderTag = (withinTooltip: boolean = false) => (
     <TagInner
@@ -97,34 +96,24 @@ export const Tag: React.FC<TagProps> & SubComponents = ({
       className={cn('cap-tag', className)}
       initial="initial"
       whileHover="hover"
-      _hover={{
-        '.cap-tag__label': hasCloseButton
-          ? {
-              paddingRight: STYLES[variantType][variantSize].paddingRight,
-            }
-          : {},
-      }}
       variantType={variantType}
       variantSize={variantSize}
       aria-label={withinTooltip ? undefined : `Tag ${tagLabel}`}
       overflow="hidden"
-      onFocus={() => setIsFocused(true)}
-      onBlur={() => setIsFocused(false)}
       tabIndex={withinTooltip ? 0 : undefined}
       display="inline-flex"
       gap="xxs"
       sx={{
-        ...getTagStyle(variantColor, transparent),
+        ...getTagStyle(variantColor, transparent, hasCloseButton),
         ...sx,
       }}
       {...rest}
     >
       {children}
-      {as !== 'button' && onRemove && (
+      {hasCloseButton && (
         <TagCloseButton
           onClick={onRemove}
           tagLabel={tagLabel}
-          isFocused={isFocused}
           tabIndex={tabIndex} // necessary to remove button from natural tab order on specific cases, e.g.: MultiValueTag
         />
       )}
