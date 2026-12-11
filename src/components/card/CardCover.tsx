@@ -1,9 +1,11 @@
 import cn from 'classnames'
 import * as React from 'react'
 
+import { pxToRem } from '../../styles/modules/mixins'
 import { Box, BoxProps } from '../box'
 import { EntityPlaceholder } from '../entityPlaceholder'
 import { CapUIIcon } from '../icon'
+import { CARD_STYLES } from './Card.style'
 import { CardContext } from './utils'
 
 const defaultSizes = `(max-width: 320px) 320px,(max-width: 640px) 640px,(max-width: 960px) 960px,(max-width: 1280px) 960px,(max-width: 2560px) 960px,`
@@ -67,7 +69,7 @@ export const CardCoverPlaceholder: React.FC<
           ? '3'
           : smallScale
       }
-      sx={{ aspectRatio: format === 'horizontal' ? 'inherit' : '3 / 2' }}
+      sx={{ aspectRatio: '3 / 2' }}
       {...props}
     />
   )
@@ -78,17 +80,19 @@ export const CardCover: React.FC<BoxProps> = ({
   className,
   ...props
 }) => {
-  const { format } = React.useContext(CardContext)
+  const { format, variantSize } = React.useContext(CardContext)
 
   const isHorizontal = format === 'horizontal'
+  const { coverWidth } = CARD_STYLES[format][variantSize]
 
   return (
     <Box
       position="relative"
       borderRadius="xxs"
       height={isHorizontal ? '100%' : undefined}
-      width={isHorizontal ? '100%' : '100%'}
-      maxWidth={isHorizontal ? '30%' : undefined}
+      width={coverWidth ? pxToRem(coverWidth) : '100%'}
+      maxWidth={isHorizontal && !coverWidth ? '30%' : undefined}
+      flexShrink={isHorizontal ? 0 : undefined}
       className={cn('cap-card-cover', className)}
       {...props}
     >

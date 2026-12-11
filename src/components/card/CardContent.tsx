@@ -112,7 +112,7 @@ export const CardTagList: React.FC<FlexProps> = props => {
 
   return (
     <Flex
-      gap={isSmallHorizontal ? undefined : 'md'}
+      gap={isSmallHorizontal ? 'xs' : 'md'}
       alignItems="center"
       flexWrap="wrap"
       {...props}
