@@ -11,6 +11,15 @@ To better understand the changelog, here are some legends we use:
 - 🛠 Refactor
 - 💄 Style
 
+## 7.1.0
+
+`2026-12-14`
+
+- 🆕 Add new icon `GridO` [#646](https://github.com/cap-collectif/ui/pull/646)
+- 🐛 `Tag` close button only appears on hover or keyboard focus, and the label now shrinks with an ellipsis instead of widening the tag; tags rendered `as="button"` no longer get a close button [#646](https://github.com/cap-collectif/ui/pull/646)
+- 🐛 `Card` fix the small horizontal format (fixed 320px width with a 120px cover, spacing between tags) and keep covers in a 3:2 ratio [#646](https://github.com/cap-collectif/ui/pull/646)
+- 💄 `Card` cover image and placeholder get a light border so their edges stay visible on white backgrounds [#646](https://github.com/cap-collectif/ui/pull/646)
+
 ## 7.0.2
 
 `2026-11-23`
