@@ -8,6 +8,13 @@ import { CapUIIcon } from '../icon'
 import { CARD_STYLES } from './Card.style'
 import { CardContext } from './utils'
 
+// Keeps the cover edges visible when the visual has a white background
+const COVER_BORDER_PROPS = {
+  border: '1px solid',
+  borderColor: 'neutral-gray.150',
+  borderRadius: 'xxs',
+}
+
 const defaultSizes = `(max-width: 320px) 320px,(max-width: 640px) 640px,(max-width: 960px) 960px,(max-width: 1280px) 960px,(max-width: 2560px) 960px,`
 
 export const CardCoverImage: React.FC<
@@ -39,7 +46,7 @@ export const CardCoverImage: React.FC<
       loading={loading}
       width="100%"
       height="100%"
-      borderRadius="xxs"
+      {...COVER_BORDER_PROPS}
       sizes={sizes}
       style={{
         aspectRatio: '3 / 2',
@@ -59,6 +66,7 @@ export const CardCoverPlaceholder: React.FC<
   const smallScale = format === 'horizontal' ? '1' : '2'
   return (
     <EntityPlaceholder
+      {...COVER_BORDER_PROPS}
       color={isArchived ? 'neutral-gray.base' : color}
       icon={icon}
       height="100%"
