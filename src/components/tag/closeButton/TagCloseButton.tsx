@@ -7,14 +7,12 @@ import { CapUIIcon, CapUIIconSize, Icon, IconProps } from '../../icon'
 export type TagCloseButtonProps = Omit<IconProps, 'name' | 'color' | 'size'> & {
   onClick: React.MouseEventHandler<HTMLDivElement> | undefined
   tagLabel: string
-  isFocused: boolean
 }
 
 const TagCloseButton: React.FC<TagCloseButtonProps> = ({
   onClick,
   className,
   tagLabel,
-  isFocused,
   tabIndex,
 }) => {
   const handleKeyDown = (event: React.KeyboardEvent) => {
@@ -31,9 +29,9 @@ const TagCloseButton: React.FC<TagCloseButtonProps> = ({
       aria-label={`Remove ${tagLabel}`}
       variant="link"
       backgroundColor={'transparent'}
-      opacity={isFocused ? 1 : 0}
+      opacity={0}
       position={'absolute'}
-      right={isFocused ? 1 : 0}
+      right={0}
       sx={{
         transitionProperty: 'all',
         transitionDuration: '0.2s',

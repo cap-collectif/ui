@@ -1,4 +1,5 @@
 import { Meta, StoryFn } from '@storybook/react'
+import * as React from 'react'
 
 import { largeThumbnail, thumbnail } from '../../assets/images'
 import { useIsMobile } from '../../hooks/useDeviceDetect'
@@ -20,6 +21,7 @@ import {
   CardTagList,
   CardStatusTag,
   CardRestricted,
+  CardVariantSize,
 } from './'
 import './CardCover'
 
@@ -171,6 +173,98 @@ export const Default: StoryFn<CardProps> = args => (
     </Card>
   </Flex>
 )
+
+const SIZES: CardVariantSize[] = ['small', 'medium', 'large']
+
+const SectionTitle = ({ children }: { children: React.ReactNode }) => (
+  <Box
+    as="h2"
+    fontSize={CapUIFontSize.DisplaySmall}
+    fontWeight={CapUIFontWeight.Semibold}
+  >
+    {children}
+  </Box>
+)
+
+const SizeTitle = ({ children }: { children: React.ReactNode }) => (
+  <Box
+    as="h3"
+    fontSize={CapUIFontSize.Headline}
+    fontWeight={CapUIFontWeight.Semibold}
+    color="text.secondary"
+  >
+    {children}
+  </Box>
+)
+
+const SizeCards = (args: CardProps) => (
+  <>
+    {defaultCard(args)}
+    {defaultCard(args, { longText: true })}
+    <Card {...args}>
+      <CardCover>
+        <CardCoverPlaceholder icon={CapUIIcon.Bike} color="#b71c1c" />
+        <CardStatusTag variantColor="infoGray">
+          <CardTagLeftIcon name={CapUIIcon.CheckO} />
+          <CardTagLabel>Terminé</CardTagLabel>
+        </CardStatusTag>
+      </CardCover>
+      <CardContent
+        primaryInfo="Parking à vélos"
+        secondaryInfo="J'ai du mal à me garer c'est assez relou bref faites un truc non"
+        href="https://monsuperprojet.com"
+        target="_blank"
+      />
+    </Card>
+    <Card {...args} hasButton>
+      <CardCover>
+        <CardCoverImage src={thumbnail} />
+        <CardRestricted
+          icon={CapUIIcon.EyeClose}
+          variant="square"
+          srOnlyText="Visible uniquement par vous et l'administrateur"
+          tooltipLabel="Visible uniquement par vous et l'administrateur"
+        />
+      </CardCover>
+      <CardContent
+        primaryInfo="Proposition privée"
+        href="https://monsuperprojet.com"
+        target="_blank"
+      >
+        <Box>
+          <Button position="relative" zIndex={1}>
+            Like me
+          </Button>
+        </Box>
+      </CardContent>
+    </Card>
+  </>
+)
+
+export const AllSizes: StoryFn<CardProps> = args => (
+  <Flex gap="xl" flexDirection="column">
+    <SectionTitle>Vertical</SectionTitle>
+    {SIZES.map(size => (
+      <Flex key={`vertical-${size}`} gap="md" flexDirection="column">
+        <SizeTitle>{size}</SizeTitle>
+        <Flex gap="md" flexWrap="wrap" alignItems="stretch">
+          <SizeCards {...args} format="vertical" variantSize={size} />
+        </Flex>
+      </Flex>
+    ))}
+    <SectionTitle>Horizontal</SectionTitle>
+    {SIZES.map(size => (
+      <Flex key={`horizontal-${size}`} gap="md" flexDirection="column">
+        <SizeTitle>{size}</SizeTitle>
+        <SizeCards {...args} format="horizontal" variantSize={size} />
+      </Flex>
+    ))}
+  </Flex>
+)
+AllSizes.argTypes = {
+  format: { table: { disable: true } },
+  variantSize: { table: { disable: true } },
+}
 
 const Cards = ({ crop, ...args }: any) => (
   <>

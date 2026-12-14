@@ -7,6 +7,8 @@ type CardStyleProps = {
   minWidth: number
   height?: number
   gap?: string
+  /** Fixed cover width (px). Defaults to 30% of the card in horizontal format. */
+  coverWidth?: number
 }
 
 type ContentStyleProps = {
@@ -31,7 +33,13 @@ export const CARD_STYLES: {
     large: { p: 'md', maxWidth: 604, minWidth: 290 },
   },
   horizontal: {
-    small: { p: 'xs', gap: 'xs', maxWidth: 1232, minWidth: 0, height: 82 },
+    small: {
+      p: 'xs',
+      gap: 'xs',
+      maxWidth: 320,
+      minWidth: 320,
+      coverWidth: 120,
+    },
     medium: { p: 'md', gap: 'lg', maxWidth: 1232, minWidth: 0, height: 224 },
     large: { p: 'md', gap: 'lg', maxWidth: 1232, minWidth: 0, height: 416 },
   },

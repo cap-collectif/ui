@@ -157,11 +157,46 @@ export const WithIcon: StoryFn<TagProps> = args => (
   </Tag>
 )
 
+const ToggleableQuickFilterTag: React.FC = () => {
+  const [isActive, setIsActive] = React.useState(false)
+
+  return isActive ? (
+    <Tag
+      variantColor="info"
+      variantSize="medium"
+      transparent={false}
+      fontWeight={600}
+      sx={{ cursor: 'pointer' }}
+      onRemove={() => setIsActive(false)}
+      title={undefined}
+    >
+      <Tag.LeftIcon name={CapUIIcon.ClockO} />
+      <Tag.Label>Nouveautés</Tag.Label>
+    </Tag>
+  ) : (
+    <Tag
+      tooltipLabel="Nouveautés"
+      variantColor="info"
+      variantSize="medium"
+      transparent
+      fontWeight={600}
+      sx={{ cursor: 'pointer' }}
+      onClick={() => setIsActive(true)}
+    >
+      <Tag.LeftIcon name={CapUIIcon.ClockO} />
+      <Tag.Label>Nouveautés</Tag.Label>
+    </Tag>
+  )
+}
+
 export const WithCloseButton: StoryFn<TagProps> = args => (
-  <Tag {...args}>
-    <Tag.LeftIcon name={CapUIIcon.Check} />
-    <Tag.Label>Bonjour</Tag.Label>
-  </Tag>
+  <Flex gap={4} align="center">
+    <Tag {...args}>
+      <Tag.LeftIcon name={CapUIIcon.Check} />
+      <Tag.Label>Bonjour</Tag.Label>
+    </Tag>
+    <ToggleableQuickFilterTag />
+  </Flex>
 )
 
 WithCloseButton.args = {
