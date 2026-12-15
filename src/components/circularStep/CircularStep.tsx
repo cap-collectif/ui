@@ -30,6 +30,7 @@ const CircularStep: React.FC<CircularStepProps> = React.forwardRef<
       className,
       progress = 0,
       sx,
+      ...props
     },
     ref,
   ) => {
@@ -75,6 +76,7 @@ const CircularStep: React.FC<CircularStepProps> = React.forwardRef<
         position="relative"
         sx={{ ...styles(), ...sx }}
         className={cn(className)}
+        {...props}
       >
         {!!icon && (
           <Icon
