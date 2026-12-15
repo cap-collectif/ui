@@ -11,6 +11,13 @@ To better understand the changelog, here are some legends we use:
 - 🛠 Refactor
 - 💄 Style
 
+## 7.1.1
+
+`2026-12-15`
+
+- 🐛 `CircularStep` forwards remaining props (`id`, `aria-*`, `data-*`, event handlers…) to its root element [#648](https://github.com/cap-collectif/ui/pull/648)
+- 🛠 Bump `@types/react-color` from 3.0.6 to 3.0.13 [#634](https://github.com/cap-collectif/ui/pull/634)
+
 ## 7.1.0
 
 `2026-12-14`
