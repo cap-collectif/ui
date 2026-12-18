@@ -119,7 +119,7 @@ export const Disable: StoryFn<AccordionProps> = args => (
       <Accordion.Item id="volet-3">
         <Accordion.Button>
           Volet 1 avec action
-          <label>
+          <label style={{ marginLeft: 'auto' }}>
             <input type="checkbox" />
             <span>action</span>
           </label>
