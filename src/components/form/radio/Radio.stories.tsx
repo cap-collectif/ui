@@ -1,11 +1,13 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
 import * as React from 'react'
 
+import { Divider } from '../../divider'
+import { Flex } from '../../layout/Flex'
 import FormControl from '../formControl/FormControl'
 import FormErrorMessage from '../formErrorMessage/FormErrorMessage'
 import { FormGuideline } from '../formGuideline'
 import FormLabel from '../formLabel/FormLabel'
-import Radio, { RadioProps } from './Radio'
+import Radio from './Radio'
 
 type Args = {
   errorMessage: string
@@ -28,67 +30,78 @@ const meta: Meta = {
 
 export default meta
 
-export const Default: StoryFn<RadioProps> = args => <Radio {...args} id="radio" />
-
-export const WithText: StoryFn<RadioProps> = args => (
-  <Radio {...args} id="radio">
-    Check me
-  </Radio>
+const StorySection: React.FC<{
+  title: string
+  children: React.ReactNode
+}> = ({ title, children }) => (
+  <Flex direction="column" gap="md" width="100%">
+    <Divider width="100%">{title}</Divider>
+    {children}
+  </Flex>
 )
 
-export const WithLabel: StoryFn<Args> = args => (
-  <FormControl {...args}>
-    <FormLabel label="User selection" />
-    <Radio id="radio">Check me</Radio>
-  </FormControl>
-)
-
-export const WithGuideline: StoryFn<Args> = args => (
-  <FormControl {...args}>
-    <FormLabel label="User selection" />
-    <FormGuideline>Guideline</FormGuideline>
-    <Radio id="radio">Check me</Radio>
-  </FormControl>
-)
-
-export const WithAnErrorMessage: StoryFn<Args> = ({ errorMessage, ...args }) => (
-  <FormControl {...args}>
-    <Radio id="radio">Check me</Radio>
-    <FormErrorMessage ml={7} mt={0}>
-      {errorMessage}
-    </FormErrorMessage>
-  </FormControl>
-)
-
-WithAnErrorMessage.args = {
-  isInvalid: true,
-}
-
-export const WithAnErrorMessageChecked: StoryFn<Args> = ({
-  errorMessage,
-  ...args
+const StoryContainer: React.FC<{ children: React.ReactNode }> = ({
+  children,
 }) => (
-  <FormControl {...args}>
-    <Radio id="radio" checked>
-      Check me
-    </Radio>
-    <FormErrorMessage ml={7} mt={0}>
-      {errorMessage}
-    </FormErrorMessage>
-  </FormControl>
+  <Flex direction="column" gap="xl" maxWidth="600px">
+    {children}
+  </Flex>
 )
 
-WithAnErrorMessageChecked.args = {
-  isInvalid: true,
-}
+export const Default: StoryFn<Args> = ({ errorMessage, ...args }) => (
+  <StoryContainer>
+    <StorySection title="Default">
+      <Radio {...args} id="radio-default" />
+    </StorySection>
 
-export const Disabled: StoryFn<Args> = () => (
-  <>
-    <Radio isDisabled id="radio">
-      Check me
-    </Radio>
-    <Radio isDisabled id="radio-checked" checked>
-      Try to uncheck me
-    </Radio>
-  </>
+    <StorySection title="With text">
+      <Radio {...args} id="radio-text">
+        Check me
+      </Radio>
+    </StorySection>
+
+    <StorySection title="With label">
+      <FormControl {...args}>
+        <FormLabel label="User selection" />
+        <Radio id="radio-label">Check me</Radio>
+      </FormControl>
+    </StorySection>
+
+    <StorySection title="With guideline">
+      <FormControl {...args}>
+        <FormLabel label="User selection" />
+        <FormGuideline>Guideline</FormGuideline>
+        <Radio id="radio-guideline">Check me</Radio>
+      </FormControl>
+    </StorySection>
+
+    <StorySection title="With an error message">
+      <FormControl {...args} isInvalid>
+        <Radio id="radio-error">Check me</Radio>
+        <FormErrorMessage ml={7} mt={0}>
+          {errorMessage}
+        </FormErrorMessage>
+      </FormControl>
+    </StorySection>
+
+    <StorySection title="With an error message, checked">
+      <FormControl {...args} isInvalid>
+        <Radio id="radio-error-checked" checked>
+          Check me
+        </Radio>
+        <FormErrorMessage ml={7} mt={0}>
+          {errorMessage}
+        </FormErrorMessage>
+      </FormControl>
+    </StorySection>
+
+    <StorySection title="Disabled">
+      <Radio isDisabled id="radio-disabled">
+        Check me
+      </Radio>
+      <Radio isDisabled id="radio-disabled-checked" checked>
+        Try to uncheck me
+      </Radio>
+    </StorySection>
+  </StoryContainer>
 )

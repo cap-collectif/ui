@@ -1,10 +1,13 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
+import * as React from 'react'
 
+import { Divider } from '../../divider'
+import { Flex } from '../../layout/Flex'
 import FormControl from '../formControl/FormControl'
 import FormErrorMessage from '../formErrorMessage/FormErrorMessage'
 import { FormGuideline } from '../formGuideline'
 import FormLabel from '../formLabel/FormLabel'
-import Checkbox, { CheckboxProps } from './Checkbox'
+import Checkbox from './Checkbox'
 
 type Args = {
   errorMessage: string
@@ -27,69 +30,78 @@ const meta: Meta = {
 
 export default meta
 
-export const Default: StoryFn<CheckboxProps> = args => (
-  <Checkbox {...args} id="checkbox" />
+const StorySection: React.FC<{
+  title: string
+  children: React.ReactNode
+}> = ({ title, children }) => (
+  <Flex direction="column" gap="md" width="100%">
+    <Divider width="100%">{title}</Divider>
+    {children}
+  </Flex>
 )
 
-export const WithText: StoryFn<CheckboxProps> = args => (
-  <Checkbox {...args} id="checkbox">
-    Check me
-  </Checkbox>
-)
-
-export const WithLabel: StoryFn<Args> = args => (
-  <FormControl {...args}>
-    <FormLabel label="User selection" />
-    <Checkbox id="checkbox">Check me</Checkbox>
-  </FormControl>
-)
-
-export const WithGuideline: StoryFn<Args> = args => (
-  <FormControl {...args}>
-    <FormLabel label="User selection" />
-    <FormGuideline>Guideline</FormGuideline>
-    <Checkbox id="checkbox">Check me</Checkbox>
-  </FormControl>
-)
-
-export const WithAnErrorMessage: StoryFn<Args> = ({ errorMessage, ...args }) => (
-  <FormControl {...args}>
-    <Checkbox id="checkbox">Check me</Checkbox>
-    <FormErrorMessage ml={7} mt={0}>
-      {errorMessage}
-    </FormErrorMessage>
-  </FormControl>
-)
-
-WithAnErrorMessage.args = {
-  isInvalid: true,
-}
-
-export const WithAnErrorMessageChecked: StoryFn<Args> = ({
-  errorMessage,
-  ...args
+const StoryContainer: React.FC<{ children: React.ReactNode }> = ({
+  children,
 }) => (
-  <FormControl {...args}>
-    <Checkbox id="checkbox" checked>
-      Check me
-    </Checkbox>
-    <FormErrorMessage ml={7} mt={0}>
-      {errorMessage}
-    </FormErrorMessage>
-  </FormControl>
+  <Flex direction="column" gap="xl" maxWidth="600px">
+    {children}
+  </Flex>
 )
 
-WithAnErrorMessageChecked.args = {
-  isInvalid: true,
-}
+export const Default: StoryFn<Args> = ({ errorMessage, ...args }) => (
+  <StoryContainer>
+    <StorySection title="Default">
+      <Checkbox {...args} id="checkbox-default" />
+    </StorySection>
 
-export const Disabled: StoryFn<Args> = () => (
-  <>
-    <Checkbox isDisabled id="checkbox">
-      Check me
-    </Checkbox>
-    <Checkbox isDisabled id="checkbox-checked" checked>
-      Try to uncheck me
-    </Checkbox>
-  </>
+    <StorySection title="With text">
+      <Checkbox {...args} id="checkbox-text">
+        Check me
+      </Checkbox>
+    </StorySection>
+
+    <StorySection title="With label">
+      <FormControl {...args}>
+        <FormLabel label="User selection" />
+        <Checkbox id="checkbox-label">Check me</Checkbox>
+      </FormControl>
+    </StorySection>
+
+    <StorySection title="With guideline">
+      <FormControl {...args}>
+        <FormLabel label="User selection" />
+        <FormGuideline>Guideline</FormGuideline>
+        <Checkbox id="checkbox-guideline">Check me</Checkbox>
+      </FormControl>
+    </StorySection>
+
+    <StorySection title="With an error message">
+      <FormControl {...args} isInvalid>
+        <Checkbox id="checkbox-error">Check me</Checkbox>
+        <FormErrorMessage ml={7} mt={0}>
+          {errorMessage}
+        </FormErrorMessage>
+      </FormControl>
+    </StorySection>
+
+    <StorySection title="With an error message, checked">
+      <FormControl {...args} isInvalid>
+        <Checkbox id="checkbox-error-checked" checked>
+          Check me
+        </Checkbox>
+        <FormErrorMessage ml={7} mt={0}>
+          {errorMessage}
+        </FormErrorMessage>
+      </FormControl>
+    </StorySection>
+
+    <StorySection title="Disabled">
+      <Checkbox isDisabled id="checkbox-disabled">
+        Check me
+      </Checkbox>
+      <Checkbox isDisabled id="checkbox-disabled-checked" checked>
+        Try to uncheck me
+      </Checkbox>
+    </StorySection>
+  </StoryContainer>
 )
