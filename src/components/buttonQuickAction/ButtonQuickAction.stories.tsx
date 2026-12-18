@@ -1,111 +1,126 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
+import * as React from 'react'
 
 import { ButtonGroup } from '../buttonGroup'
+import { Divider } from '../divider'
 import { CapUIIcon, CapUIIconSize } from '../icon'
 import { Flex } from '../layout'
 import { ButtonQuickAction, ButtonQuickActionProps } from './ButtonQuickAction'
-import { CapUIButtonQuickActionSize } from './enums'
 
 const meta: Meta = {
   title: 'Library/ButtonQuickAction',
   component: ButtonQuickAction,
+  args: {
+    variantColor: 'primary',
+    label: 'Editer',
+    icon: CapUIIcon.Pencil,
+  },
   parameters: {
-    layout: 'centered',
     controls: { expanded: true },
   },
 }
 
 export default meta
 
-export const Default: StoryFn<ButtonQuickActionProps> = args => (
-  <ButtonQuickAction {...args} />
-)
-Default.args = {
-  variantColor: 'primary',
-  label: 'Editer',
-  icon: CapUIIcon.Pencil,
-}
-
-export const AllSizes: StoryFn<ButtonQuickActionProps> = args => (
-  <Flex>
-    <ButtonQuickAction {...args.sm} />
-    <ButtonQuickAction {...args.md} />
-    <ButtonQuickAction {...args.lg} />
+const StorySection: React.FC<{
+  title: string
+  children: React.ReactNode
+}> = ({ title, children }) => (
+  <Flex direction="column" gap="md" width="100%">
+    <Divider width="100%">{title}</Divider>
+    {children}
   </Flex>
 )
-AllSizes.args = {
-  sm: {
-    size: CapUIButtonQuickActionSize.S,
-    variantColor: 'primary',
-    label: 'Editer',
-    icon: CapUIIcon.Pencil,
-  },
-  md: {
-    size: CapUIButtonQuickActionSize.M,
-    variantColor: 'primary',
-    label: 'Editer',
-    icon: CapUIIcon.Pencil,
-  },
-  lg: {
-    size: CapUIButtonQuickActionSize.L,
-    variantColor: 'primary',
-    label: 'Editer',
-    icon: CapUIIcon.Pencil,
-  },
-}
 
-export const Group: StoryFn<ButtonQuickActionProps> = args => {
-  return (
-    <ButtonGroup>
-      <ButtonQuickAction {...args.edit} />
-      <ButtonQuickAction {...args.download} />
-      <ButtonQuickAction {...args.delete} />
-      <ButtonQuickAction {...args.locate} />
-    </ButtonGroup>
-  )
-}
-Group.args = {
-  edit: {
-    variantColor: 'primary',
-    label: 'Editer',
-    icon: CapUIIcon.Pencil,
-  },
-  download: {
-    variantColor: 'hierarchy',
-    label: 'Télécharger',
-    icon: CapUIIcon.Download,
-  },
-  delete: {
-    variantColor: 'danger',
-    label: 'Supprimer',
-    icon: CapUIIcon.Trash,
-  },
-  locate: {
-    variantColor: 'primary',
-    label: 'Géo-localiser',
-    icon: CapUIIcon.Pin,
-  },
-}
-
-export const AsLink: StoryFn<ButtonQuickActionProps> = args => (
-  <ButtonQuickAction {...args} href="#" />
+const StoryContainer: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
+  <Flex direction="column" gap="xl" maxWidth="600px">
+    {children}
+  </Flex>
 )
 
-AsLink.args = {
-  variantColor: 'primary',
-  label: 'Lien',
-  as: 'a',
-  icon: CapUIIcon.Link,
-  size: CapUIIconSize.Lg,
-}
+export const Default: StoryFn<ButtonQuickActionProps> = args => (
+  <StoryContainer>
+    <StorySection title="Default">
+      <Flex>
+        <ButtonQuickAction {...args} />
+      </Flex>
+    </StorySection>
 
-export const Disabled: StoryFn<ButtonQuickActionProps> = args => (
-  <ButtonQuickAction {...args} />
+    <StorySection title="All sizes">
+      <Flex>
+        <ButtonQuickAction
+          size={CapUIIconSize.Sm}
+          variantColor="primary"
+          label="Editer"
+          icon={CapUIIcon.Pencil}
+        />
+        <ButtonQuickAction
+          size={CapUIIconSize.Md}
+          variantColor="primary"
+          label="Editer"
+          icon={CapUIIcon.Pencil}
+        />
+        <ButtonQuickAction
+          size={CapUIIconSize.Lg}
+          variantColor="primary"
+          label="Editer"
+          icon={CapUIIcon.Pencil}
+        />
+      </Flex>
+    </StorySection>
+
+    <StorySection title="Group">
+      <Flex>
+        <ButtonGroup>
+          <ButtonQuickAction
+            variantColor="primary"
+            label="Editer"
+            icon={CapUIIcon.Pencil}
+          />
+          <ButtonQuickAction
+            variantColor="hierarchy"
+            label="Télécharger"
+            icon={CapUIIcon.Download}
+          />
+          <ButtonQuickAction
+            variantColor="danger"
+            label="Supprimer"
+            icon={CapUIIcon.Trash}
+          />
+          <ButtonQuickAction
+            variantColor="primary"
+            label="Géo-localiser"
+            icon={CapUIIcon.Pin}
+          />
+        </ButtonGroup>
+      </Flex>
+    </StorySection>
+
+    <StorySection title="As link">
+      <Flex>
+        <ButtonQuickAction
+          as="a"
+          href="#"
+          variantColor="primary"
+          label="Lien"
+          icon={CapUIIcon.Link}
+          size={CapUIIconSize.Lg}
+        />
+      </Flex>
+    </StorySection>
+
+    <StorySection title="Disabled">
+      <Flex>
+        <ButtonQuickAction
+          variantColor="danger"
+          label="Supprimer"
+          icon={CapUIIcon.Trash}
+          disabled
+          onClick={() => console.log("I won't be logged because I'm disabled")}
+        />
+      </Flex>
+    </StorySection>
+  </StoryContainer>
 )
-Disabled.args = {
-  variantColor: 'danger',
-  label: 'Supprimer',
-  icon: CapUIIcon.Trash,
-  disabled: true,
-  onClick: () => console.log("I won't be logged because I'm disabled"),
-}

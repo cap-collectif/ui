@@ -2,16 +2,17 @@ import { Meta, StoryFn } from '@storybook/react-webpack5'
 import * as React from 'react'
 
 import { Box } from '../../box/Box'
+import { Divider } from '../../divider'
+import { Flex } from '../../layout/Flex'
 import { CapInputSize } from '../enums'
 import FormControl from '../formControl/FormControl'
 import FormErrorMessage from '../formErrorMessage/FormErrorMessage'
 import FormLabel from '../formLabel/FormLabel'
-import ColorPicker from './ColorPicker'
+import ColorPicker, { ColorPickerProps } from './ColorPicker'
 import { CapColorPickerVariant } from './enums'
 
 type Args = {
   errorMessage: string
-  placeholder: string
   isInvalid: boolean
   isRequired: boolean
   variantSize: CapInputSize
@@ -25,7 +26,7 @@ const meta: Meta = {
     isDisabled: false,
     isRequired: false,
     isInvalid: false,
-    errorMessage: '',
+    errorMessage: 'Error info.',
   },
   argTypes: { variantSize: { control: 'select', options: ['sm', 'md'] } },
   parameters: {
@@ -35,65 +36,73 @@ const meta: Meta = {
 
 export default meta
 
-export const Default: StoryFn<Args> = args => {
-  const [value, setValue] = React.useState<string | null>('#32a852')
-  return <ColorPicker {...args} value={value} onChange={setValue} />
-}
-export const TwitterVariant: StoryFn<Args> = args => {
-  const [value, setValue] = React.useState<string | null>('#32a852')
-  return (
-    <ColorPicker
-      {...args}
-      value={value}
-      variant={CapColorPickerVariant.Twitter}
-      onChange={setValue}
-    />
-  )
+const StorySection: React.FC<{
+  title: string
+  children: React.ReactNode
+}> = ({ title, children }) => (
+  <Flex direction="column" gap="md" width="100%">
+    <Divider width="100%">{title}</Divider>
+    {children}
+  </Flex>
+)
+
+const StoryContainer: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
+  <Flex direction="column" gap="xl" maxWidth="600px">
+    {children}
+  </Flex>
+)
+
+const ControlledColorPicker: React.FC<
+  Omit<ColorPickerProps, 'value' | 'onChange'> & { initialValue: string }
+> = ({ initialValue, ...props }) => {
+  const [value, setValue] = React.useState<string | null>(initialValue)
+  return <ColorPicker {...props} value={value} onChange={setValue} />
 }
 
-export const WithOpacity: StoryFn<Args> = args => {
-  const [value, setValue] = React.useState<string | null>('#32a85277')
-  return <ColorPicker {...args} value={value} onChange={setValue} withOpacity />
-}
+export const Default: StoryFn<Args> = ({ errorMessage, ...args }) => (
+  <StoryContainer>
+    <StorySection title="Default">
+      <ControlledColorPicker {...args} initialValue="#32a852" />
+    </StorySection>
 
-export const Disabled: StoryFn<Args> = ({ placeholder, ...args }) => {
-  const [value, setValue] = React.useState<string | null>('#32a852')
-  return (
-    <FormControl {...args}>
-      <ColorPicker value={value} onChange={setValue} />
-    </FormControl>
-  )
-}
-Disabled.args = {
-  isDisabled: true,
-}
+    <StorySection title="Twitter variant">
+      <ControlledColorPicker
+        {...args}
+        initialValue="#32a852"
+        variant={CapColorPickerVariant.Twitter}
+      />
+    </StorySection>
 
-export const WithLabel: StoryFn<Args> = args => {
-  const [value, setValue] = React.useState<string | null>('#32a85277')
-  return (
-    <FormControl {...args}>
-      <FormLabel label="Label">
-        {!args.isRequired && (
-          <Box as="span" color="gray.500">
-            facultatif
-          </Box>
-        )}
-      </FormLabel>
-      <ColorPicker value={value} onChange={setValue} withOpacity />
-    </FormControl>
-  )
-}
+    <StorySection title="With opacity">
+      <ControlledColorPicker {...args} initialValue="#32a85277" withOpacity />
+    </StorySection>
 
-export const WithErrorMessage: StoryFn<Args> = ({ errorMessage, ...args }) => {
-  const [value, setValue] = React.useState<string | null>('#32a85277')
-  return (
-    <FormControl {...args}>
-      <ColorPicker value={value} onChange={setValue} withOpacity />
-      <FormErrorMessage>{errorMessage}</FormErrorMessage>
-    </FormControl>
-  )
-}
-WithErrorMessage.args = {
-  isInvalid: true,
-  errorMessage: 'Error info.',
-}
+    <StorySection title="Disabled">
+      <FormControl {...args} isDisabled>
+        <ControlledColorPicker initialValue="#32a852" />
+      </FormControl>
+    </StorySection>
+
+    <StorySection title="With label">
+      <FormControl {...args}>
+        <FormLabel label="Label">
+          {!args.isRequired && (
+            <Box as="span" color="gray.500">
+              facultatif
+            </Box>
+          )}
+        </FormLabel>
+        <ControlledColorPicker initialValue="#32a85277" withOpacity />
+      </FormControl>
+    </StorySection>
+
+    <StorySection title="With error message">
+      <FormControl {...args} isInvalid>
+        <ControlledColorPicker initialValue="#32a85277" withOpacity />
+        <FormErrorMessage>{errorMessage}</FormErrorMessage>
+      </FormControl>
+    </StorySection>
+  </StoryContainer>
+)

@@ -8,33 +8,37 @@ import {
 } from '../../../styles'
 import { Box } from '../../box/Box'
 import { Button } from '../../button'
+import { Divider } from '../../divider'
 import { Flex } from '../../layout'
 import { CapUIModalSize } from '../../modal'
 import Modal from '../../modal/Modal'
 import { CapUISpotIcon, CapUISpotIconSize, SpotIcon } from '../../spotIcon'
 import { Heading, Text } from '../../typography'
+import { InputVariantColor } from '../enums'
 import { FormControl } from '../formControl'
 import { FormErrorMessage } from '../formErrorMessage'
 import { FormLabel } from '../formLabel'
-import CodeInput, { CodeInputProps } from './CodeInput'
+import CodeInput from './CodeInput'
 
 type Args = {
   errorMessage: string
-  placeholder: string
   isInvalid: boolean
   isRequired: boolean
+  isDisabled: boolean
   isVerified: boolean
   onComplete: (input: string) => void
   value: string
-  isDisabled: boolean
-  ref: React.Ref<HTMLInputElement | null>
-  correctValue: string
+  variantColor: InputVariantColor
 }
 
 const meta: Meta = {
   title: 'Library/Form/CodeInput',
   component: CodeInput,
-  args: { isVerified: false, length: 6 },
+  args: {
+    isVerified: false,
+    length: 6,
+    errorMessage: 'Veuillez renseigner un code de vérification',
+  },
   argTypes: {
     variantColor: {
       control: 'select',
@@ -47,145 +51,44 @@ const meta: Meta = {
 }
 
 export default meta
-export const Default: StoryFn<CodeInputProps> = args => <CodeInput {...args} />
 
-export const WithLabel: StoryFn<Args> = ({
-  errorMessage,
-  value: storybookValue,
-  onComplete,
-  isVerified,
-  ...args
-}) => {
-  return (
-    <FormControl {...args}>
-      <FormLabel htmlFor="Code_Input" label="Label">
-        {!args.isRequired && (
-          <Box as="span" color="gray.500">
-            facultatif
-          </Box>
-        )}
-      </FormLabel>
-      <CodeInput
-        onComplete={onComplete}
-        isVerified={isVerified}
-        title="Inserez un code"
-        {...args}
-        id="Code_Input"
-      />
-      <FormErrorMessage>{errorMessage}</FormErrorMessage>
-    </FormControl>
-  )
-}
+const CORRECT_CODE = '123456'
 
-export const Disabled: StoryFn<Args> = ({
-  errorMessage,
-  value: storybookValue,
-  onComplete,
-  isVerified,
-  ...args
-}) => {
-  return (
-    <FormControl {...args}>
-      <FormLabel htmlFor="Code_Input" label="Label">
-        {!args.isRequired && (
-          <Box as="span" color="gray.500">
-            facultatif
-          </Box>
-        )}
-      </FormLabel>
-      <CodeInput
-        onComplete={onComplete}
-        isVerified={isVerified}
-        title="Inserez un code"
-        {...args}
-      />
-      <FormErrorMessage>{errorMessage}</FormErrorMessage>
-    </FormControl>
-  )
-}
-Disabled.args = {
-  isDisabled: true,
-}
-export const WithError: StoryFn<Args> = ({
-  errorMessage,
-  value: storybookValue,
-  onComplete,
-  isVerified,
-  ...args
-}) => {
-  return (
-    <FormControl {...args}>
-      <FormLabel htmlFor="Code_Input" label="Label">
-        {!args.isRequired && (
-          <Box as="span" color="gray.500">
-            facultatif
-          </Box>
-        )}
-      </FormLabel>
-      <CodeInput
-        onComplete={onComplete}
-        isVerified={isVerified}
-        title="Inserez un code"
-        {...args}
-      />
-      <FormErrorMessage>{errorMessage}</FormErrorMessage>
-    </FormControl>
-  )
-}
-WithError.args = {
-  errorMessage: 'Veuillez renseigner un code de vérification',
-  isInvalid: true,
-}
+const StorySection: React.FC<{
+  title: string
+  children: React.ReactNode
+}> = ({ title, children }) => (
+  <Flex direction="column" gap="md" width="100%">
+    <Divider width="100%">{title}</Divider>
+    {children}
+  </Flex>
+)
 
-export const Verified: StoryFn<Args> = ({
-  errorMessage,
-  value,
-  onComplete,
-  isVerified,
-  ...args
-}) => {
-  return (
-    <Flex width="280px">
-      <FormControl {...args}>
-        <FormLabel htmlFor="Code_Input" label="Label">
-          {!args.isRequired && (
-            <Box as="span" color="gray.500">
-              facultatif
-            </Box>
-          )}
-        </FormLabel>
+const StoryContainer: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
+  <Flex direction="column" gap="xl" maxWidth="600px">
+    {children}
+  </Flex>
+)
 
-        <CodeInput
-          onComplete={onComplete}
-          isVerified={isVerified}
-          title="Inserez un code"
-          {...args}
-        />
-
-        <Box
-          color="text.primary"
-          fontFamily={CapUIFontFamily.Body}
-          lineHeight="normal"
-          fontSize={CapUIFontSize.BodyRegular}
-          textAlign="center"
-        >
-          Merci, votre numéro a été vérifié !
-        </Box>
-      </FormControl>
-    </Flex>
-  )
-}
-Verified.args = {
-  isVerified: true,
-  value: '123456',
-}
-
-export const WithinModal: StoryFn<Args> = ({
-  errorMessage,
-  isDisabled,
+const OptionalLabel: React.FC<{ htmlFor: string; isRequired?: boolean }> = ({
+  htmlFor,
   isRequired,
-  ...args
-}) => {
+}) => (
+  <FormLabel htmlFor={htmlFor} label="Label">
+    {!isRequired && (
+      <Box as="span" color="gray.500">
+        facultatif
+      </Box>
+    )}
+  </FormLabel>
+)
+
+const CodeInputWithinModal: React.FC<{
+  isDisabled?: boolean
+  variantColor?: InputVariantColor
+}> = ({ isDisabled, variantColor }) => {
   const [code, setCode] = React.useState('')
   const [isVerified, setIsVerified] = React.useState(false)
   const [isInvalid, setIsInvalid] = React.useState(false)
@@ -202,7 +105,7 @@ export const WithinModal: StoryFn<Args> = ({
   }, [])
 
   const onComplete = (value: string) => {
-    if (value === args.correctValue) {
+    if (value === CORRECT_CODE) {
       setIsVerified(true)
       setIsInvalid(false)
     } else {
@@ -214,9 +117,11 @@ export const WithinModal: StoryFn<Args> = ({
 
   return (
     <>
-      <Button onClick={() => setShowModal(true)}>
-        Ouvrir la modale de vérification de code
-      </Button>
+      <Box>
+        <Button onClick={() => setShowModal(true)}>
+          Ouvrir la modale de vérification de code
+        </Button>
+      </Box>
       {showModal && (
         <Modal
           show={showModal}
@@ -256,7 +161,7 @@ export const WithinModal: StoryFn<Args> = ({
                   }}
                 />
                 <CodeInput
-                  {...args}
+                  variantColor={variantColor}
                   isInvalid={isInvalid}
                   isVerified={isVerified}
                   onComplete={onComplete}
@@ -291,41 +196,114 @@ export const WithinModal: StoryFn<Args> = ({
     </>
   )
 }
-WithinModal.args = {
-  correctValue: '123456',
-}
 
-export const Mobile: StoryFn<Args> = ({
+export const Default: StoryFn<Args> = ({
   errorMessage,
   value,
   onComplete,
   isVerified,
+  variantColor,
   ...args
-}) => {
-  return (
-    <Flex width="100%">
+}) => (
+  <StoryContainer>
+    <StorySection title="Default">
+      <CodeInput
+        title="Inserez un code"
+        {...args}
+        value={value}
+        onComplete={onComplete}
+        isVerified={isVerified}
+        variantColor={variantColor}
+      />
+    </StorySection>
+
+    <StorySection title="With label">
       <FormControl {...args}>
-        <FormLabel htmlFor="Code_Input" label="Label">
-          {!args.isRequired && (
-            <Box as="span" color="gray.500">
-              facultatif
-            </Box>
-          )}
-        </FormLabel>
+        <OptionalLabel
+          htmlFor="code-input-label"
+          isRequired={args.isRequired}
+        />
         <CodeInput
-          onComplete={onComplete}
-          isVerified={isVerified}
+          id="code-input-label"
           title="Inserez un code"
-          {...args}
-          ref={args.ref}
+          autoFocus={false}
+          onComplete={onComplete}
+          variantColor={variantColor}
         />
         <FormErrorMessage>{errorMessage}</FormErrorMessage>
       </FormControl>
-    </Flex>
-  )
-}
-Mobile.parameters = {
-  viewport: {
-    defaultViewport: 'mobile1',
-  },
-}
+    </StorySection>
+
+    <StorySection title="Disabled">
+      <FormControl {...args} isDisabled>
+        <OptionalLabel
+          htmlFor="code-input-disabled"
+          isRequired={args.isRequired}
+        />
+        <CodeInput
+          id="code-input-disabled"
+          title="Inserez un code"
+          autoFocus={false}
+          onComplete={onComplete}
+          variantColor={variantColor}
+        />
+      </FormControl>
+    </StorySection>
+
+    <StorySection title="With error">
+      <FormControl {...args} isInvalid>
+        <OptionalLabel
+          htmlFor="code-input-error"
+          isRequired={args.isRequired}
+        />
+        <CodeInput
+          id="code-input-error"
+          title="Inserez un code"
+          autoFocus={false}
+          onComplete={onComplete}
+          variantColor={variantColor}
+        />
+        <FormErrorMessage>{errorMessage}</FormErrorMessage>
+      </FormControl>
+    </StorySection>
+
+    <StorySection title="Verified">
+      <Flex width="280px">
+        <FormControl {...args}>
+          <OptionalLabel
+            htmlFor="code-input-verified"
+            isRequired={args.isRequired}
+          />
+          <CodeInput
+            id="code-input-verified"
+            title="Inserez un code"
+            autoFocus={false}
+            onComplete={onComplete}
+            variantColor={variantColor}
+            isVerified
+            value={CORRECT_CODE}
+          />
+          <Box
+            color="text.primary"
+            fontFamily={CapUIFontFamily.Body}
+            lineHeight="normal"
+            fontSize={CapUIFontSize.BodyRegular}
+            textAlign="center"
+          >
+            Merci, votre numéro a été vérifié !
+          </Box>
+        </FormControl>
+      </Flex>
+    </StorySection>
+
+    <StorySection title="Within a modal">
+      <Text color="gray.500" fontSize={CapUIFontSize.BodySmall}>
+        Le code valide est {CORRECT_CODE}.
+      </Text>
+      <CodeInputWithinModal
+        isDisabled={args.isDisabled}
+        variantColor={variantColor}
+      />
+    </StorySection>
+  </StoryContainer>
+)

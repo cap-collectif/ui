@@ -16,16 +16,17 @@ import { btomg, mgtob } from '../../../utils/fileSizeConvert'
 import fileType from '../../../utils/fileType'
 import { Box } from '../../box/Box'
 import { Button } from '../../button'
+import { Divider } from '../../divider'
 import { InfoMessage } from '../../infoMessage/InfoMessage'
 import { Flex } from '../../layout'
-import { CapUIModalSize, Modal, ModalProps } from '../../modal'
+import { CapUIModalSize, Modal } from '../../modal'
 import { Heading, Text } from '../../typography'
 import { FormControl } from '../formControl'
 import { FormErrorMessage } from '../formErrorMessage'
 import { FormGuideline } from '../formGuideline'
 import { FormLabel } from '../formLabel'
 import FilesList from './FileList'
-import Uploader, { UploaderProps } from './Uploader'
+import Uploader, { FileInfo, UploaderProps } from './Uploader'
 import { UPLOADER_SIZE } from './Uploader.style'
 
 const meta: Meta = {
@@ -65,418 +66,66 @@ const meta: Meta = {
     required: false,
   },
   parameters: {
-    layout: 'centered',
     controls: { expanded: true },
   },
 }
 export default meta
 
-export const Default: StoryFn<UploaderProps> = ({
-  onDrop,
-  className,
-  value,
-  ref,
-  size,
-  ...args
-}) => (
-  <FormControl {...args}>
-    <FormLabel htmlFor="name" label="Label">
-      {!args.required && (
-        <Box as="span" color="gray.500">
-          facultatif
-        </Box>
-      )}
-    </FormLabel>
-    <FormGuideline>
-      <Flex direction="row" wrap="wrap" mb={2}>
-        {args.format && (
-          <Flex
-            as="span"
-            flexDirection="row"
-            marginRight={1}
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Format supporté :
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {Array.isArray(args.format)
-                ? args.format.join(', ')
-                : args.format}
-            </Text>
-          </Flex>
-        )}
-        <Flex
-          as="span"
-          flexDirection="row"
-          marginRight={1}
-          fontSize={CapUIFontSize.BodySmall}
-          lineHeight={CapUILineHeight.S}
-          color="gray.500"
-        >
-          Poids max:
-          <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-            {btomg(args.maxSize)}mo
-          </Text>
-        </Flex>
-        {args.minResolution && (
-          <Flex
-            as="span"
-            flexDirection="row"
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Taille min:
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {args.minResolution.width}x{args.minResolution.height}px
-            </Text>
-          </Flex>
-        )}
-      </Flex>
-    </FormGuideline>
-    <Uploader
-      value={value}
-      className={className}
-      ref={ref}
-      onDrop={onDrop}
-      size={size}
-      {...args}
-    />
-  </FormControl>
-)
-export const Medium: StoryFn<UploaderProps> = ({
-  onDrop,
-  className,
-  value,
-  ref,
-  size,
-  ...args
-}) => (
-  <FormControl {...args} maxWidth="240px">
-    <FormLabel htmlFor="name" label="Label">
-      {!args.required && (
-        <Box as="span" color="gray.500">
-          facultatif
-        </Box>
-      )}
-    </FormLabel>
-    <FormGuideline>
-      <Flex direction="row" wrap="wrap" mb={2}>
-        {args.format && (
-          <Flex
-            as="span"
-            flexDirection="row"
-            marginRight={1}
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Format supporté :
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {Array.isArray(args.format)
-                ? args.format.join(', ')
-                : args.format}
-            </Text>
-          </Flex>
-        )}
-        <Flex
-          as="span"
-          flexDirection="row"
-          marginRight={1}
-          fontSize={CapUIFontSize.BodySmall}
-          lineHeight={CapUILineHeight.S}
-          color="gray.500"
-        >
-          Poids max:
-          <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-            {btomg(args.maxSize)}mo
-          </Text>
-        </Flex>
-        {args.minResolution && (
-          <Flex
-            as="span"
-            flexDirection="row"
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Taille min:
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {args.minResolution.width}x{args.minResolution.height}px
-            </Text>
-          </Flex>
-        )}
-      </Flex>
-    </FormGuideline>
-    <Uploader
-      value={value}
-      className={className}
-      ref={ref}
-      onDrop={onDrop}
-      size={size}
-      {...args}
-    />
-  </FormControl>
-)
-Medium.args = {
-  size: UPLOADER_SIZE.MD,
-}
-export const Small: StoryFn<UploaderProps> = ({
-  onDrop,
-  className,
-  value,
-  ref,
-  size,
-  ...args
-}) => (
-  <FormControl {...args} maxWidth="184px">
-    <FormLabel htmlFor="name" label="Label">
-      {!args.required && (
-        <Box as="span" color="gray.500">
-          facultatif
-        </Box>
-      )}
-    </FormLabel>
-    <FormGuideline>
-      <Flex direction="row" wrap="wrap" mb={2}>
-        {args.format && (
-          <Flex
-            as="span"
-            flexDirection="row"
-            marginRight={1}
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Format supporté :
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {Array.isArray(args.format)
-                ? args.format.join(', ')
-                : args.format}
-            </Text>
-          </Flex>
-        )}
-        <Flex
-          as="span"
-          flexDirection="row"
-          marginRight={1}
-          fontSize={CapUIFontSize.BodySmall}
-          lineHeight={CapUILineHeight.S}
-          color="gray.500"
-        >
-          Poids max:
-          <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-            {btomg(args.maxSize)}mo
-          </Text>
-        </Flex>
-        {args.minResolution && (
-          <Flex
-            as="span"
-            flexDirection="row"
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Taille min:
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {args.minResolution.width}x{args.minResolution.height}px
-            </Text>
-          </Flex>
-        )}
-      </Flex>
-    </FormGuideline>
-    <Uploader
-      value={value}
-      className={className}
-      ref={ref}
-      onDrop={onDrop}
-      size={size}
-      {...args}
-    />
-  </FormControl>
-)
-Small.args = {
-  size: UPLOADER_SIZE.SM,
-}
-export const Circle: StoryFn<UploaderProps> = ({
-  onDrop,
-  className,
-  value,
-  ref,
-  size,
-  ...args
-}) => (
-  <FormControl {...args} maxWidth="184px">
-    <FormLabel htmlFor="name" label="Label">
-      {!args.required && (
-        <Box as="span" color="gray.500">
-          facultatif
-        </Box>
-      )}
-    </FormLabel>
-    <FormGuideline>
-      <Flex direction="row" wrap="wrap" mb={2}>
-        {args.format && (
-          <Flex
-            as="span"
-            flexDirection="row"
-            marginRight={1}
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Format supporté :
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {Array.isArray(args.format)
-                ? args.format.join(', ')
-                : args.format}
-            </Text>
-          </Flex>
-        )}
-        <Flex
-          as="span"
-          flexDirection="row"
-          marginRight={1}
-          fontSize={CapUIFontSize.BodySmall}
-          lineHeight={CapUILineHeight.S}
-          color="gray.500"
-        >
-          Poids max:
-          <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-            {btomg(args.maxSize)}mo
-          </Text>
-        </Flex>
-        {args.minResolution && (
-          <Flex
-            as="span"
-            flexDirection="row"
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Taille min:
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {args.minResolution.width}x{args.minResolution.height}px
-            </Text>
-          </Flex>
-        )}
-      </Flex>
-    </FormGuideline>
-    <Uploader
-      value={value}
-      className={className}
-      ref={ref}
-      onDrop={onDrop}
-      size={size}
-      {...args}
-    />
-  </FormControl>
-)
-Circle.args = {
-  size: UPLOADER_SIZE.SM,
-  circle: true,
+const imageValue = (url: string, name = 'Storybook Image'): FileInfo => ({
+  id: 'ID1',
+  name,
+  size: '1048576',
+  url,
+  type: 'image/jpeg',
+})
+
+const onRemove = () => {
+  console.log('removed')
 }
 
-export const DefaultWithValue: StoryFn<UploaderProps> = ({
-  onDrop,
-  className,
-  value,
-  ref,
-  size,
-  ...args
-}) => (
-  <FormControl {...args}>
-    <FormLabel htmlFor="name" label="Label">
-      {!args.required && (
-        <Box as="span" color="gray.500">
-          facultatif
-        </Box>
-      )}
-    </FormLabel>
-    <FormGuideline>
-      <Flex direction="row" wrap="wrap" mb={2}>
-        {args.format && (
-          <Flex
-            as="span"
-            flexDirection="row"
-            marginRight={1}
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Format supporté :
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {Array.isArray(args.format)
-                ? args.format.join(', ')
-                : args.format}
-            </Text>
-          </Flex>
-        )}
-        <Flex
-          as="span"
-          flexDirection="row"
-          marginRight={1}
-          fontSize={CapUIFontSize.BodySmall}
-          lineHeight={CapUILineHeight.S}
-          color="gray.500"
-        >
-          Poids max:
-          <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-            {btomg(args.maxSize)}mo
-          </Text>
-        </Flex>
-        {args.minResolution && (
-          <Flex
-            as="span"
-            flexDirection="row"
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Taille min:
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {args.minResolution.width}x{args.minResolution.height}px
-            </Text>
-          </Flex>
-        )}
-      </Flex>
-    </FormGuideline>
-    <Uploader
-      value={value}
-      className={className}
-      ref={ref}
-      onDrop={onDrop}
-      onRemove={() => {
-        console.log('removed')
-      }}
-      size={size}
-      {...args}
-    />
-  </FormControl>
+const StorySection: React.FC<{
+  title: string
+  children: React.ReactNode
+}> = ({ title, children }) => (
+  <Flex direction="column" gap="md" width="100%">
+    <Divider width="100%">{title}</Divider>
+    {children}
+  </Flex>
 )
-DefaultWithValue.args = {
-  size: UPLOADER_SIZE.LG,
-  value: {
-    id: 'ID1',
-    name: 'Storybook Image',
-    size: '1048576',
-    url: thumbnail,
-    type: 'image/jpeg',
-  },
-}
 
-export const MediumWithValue: StoryFn<UploaderProps> = ({
-  onDrop,
-  className,
-  value,
-  ref,
-  size,
-  ...args
+const StoryContainer: React.FC<{ children: React.ReactNode }> = ({
+  children,
 }) => (
-  <FormControl {...args} maxWidth="240px">
-    <FormLabel htmlFor="name" label="Label">
-      {!args.required && (
+  <Flex direction="column" gap="xl">
+    {children}
+  </Flex>
+)
+
+const GuidelineItem: React.FC<{ label: string; children: React.ReactNode }> = ({
+  label,
+  children,
+}) => (
+  <Flex
+    as="span"
+    flexDirection="row"
+    marginRight={1}
+    fontSize={CapUIFontSize.BodySmall}
+    lineHeight={CapUILineHeight.S}
+    color="gray.500"
+  >
+    {label}
+    <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
+      {children}
+    </Text>
+  </Flex>
+)
+
+const UploaderLabel: React.FC<
+  Pick<UploaderProps, 'required' | 'format' | 'maxSize' | 'minResolution'>
+> = ({ required, format, maxSize, minResolution }) => (
+  <>
+    <FormLabel label="Label">
+      {!required && (
         <Box as="span" color="gray.500">
           facultatif
         </Box>
@@ -484,270 +133,38 @@ export const MediumWithValue: StoryFn<UploaderProps> = ({
     </FormLabel>
     <FormGuideline>
       <Flex direction="row" wrap="wrap" mb={2}>
-        {args.format && (
-          <Flex
-            as="span"
-            flexDirection="row"
-            marginRight={1}
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Format supporté :
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {Array.isArray(args.format)
-                ? args.format.join(', ')
-                : args.format}
-            </Text>
-          </Flex>
+        {format && (
+          <GuidelineItem label="Format supporté :">
+            {Array.isArray(format) ? format.join(', ') : format}
+          </GuidelineItem>
         )}
-        <Flex
-          as="span"
-          flexDirection="row"
-          marginRight={1}
-          fontSize={CapUIFontSize.BodySmall}
-          lineHeight={CapUILineHeight.S}
-          color="gray.500"
-        >
-          Poids max:
-          <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-            {btomg(args.maxSize)}mo
-          </Text>
-        </Flex>
-        {args.minResolution && (
-          <Flex
-            as="span"
-            flexDirection="row"
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Taille min:
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {args.minResolution.width}x{args.minResolution.height}px
-            </Text>
-          </Flex>
+        <GuidelineItem label="Poids max:">{btomg(maxSize)}mo</GuidelineItem>
+        {minResolution && (
+          <GuidelineItem label="Taille min:">
+            {minResolution.width}x{minResolution.height}px
+          </GuidelineItem>
         )}
       </Flex>
     </FormGuideline>
-    <Uploader
-      value={value}
-      className={className}
-      ref={ref}
-      onDrop={onDrop}
-      onRemove={() => {
-        console.log('removed')
-      }}
-      size={size}
-      {...args}
-    />
+  </>
+)
+
+const UploaderField: React.FC<UploaderProps> = ({ maxWidth, ...props }) => (
+  <FormControl maxWidth={maxWidth}>
+    <UploaderLabel {...props} />
+    <Uploader {...props} />
   </FormControl>
 )
-MediumWithValue.args = {
-  size: UPLOADER_SIZE.MD,
-  value: {
-    id: 'ID1',
-    name: 'Storybook Image',
-    size: '1048576',
-    url: thumbnail,
-    type: 'image/jpeg',
-  },
-}
-export const SmallWithValue: StoryFn<UploaderProps> = ({
-  onDrop,
-  className,
-  value,
-  ref,
-  size,
-  ...args
-}) => (
-  <FormControl {...args} maxWidth="184px">
-    <FormLabel htmlFor="name" label="Label">
-      {!args.required && (
-        <Box as="span" color="gray.500">
-          facultatif
-        </Box>
-      )}
-    </FormLabel>
-    <FormGuideline>
-      <Flex direction="row" wrap="wrap" mb={2}>
-        {args.format && (
-          <Flex
-            as="span"
-            flexDirection="row"
-            marginRight={1}
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Format supporté :
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {Array.isArray(args.format)
-                ? args.format.join(', ')
-                : args.format}
-            </Text>
-          </Flex>
-        )}
-        <Flex
-          as="span"
-          flexDirection="row"
-          marginRight={1}
-          fontSize={CapUIFontSize.BodySmall}
-          lineHeight={CapUILineHeight.S}
-          color="gray.500"
-        >
-          Poids max:
-          <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-            {btomg(args.maxSize)}mo
-          </Text>
-        </Flex>
-        {args.minResolution && (
-          <Flex
-            as="span"
-            flexDirection="row"
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Taille min:
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {args.minResolution.width}x{args.minResolution.height}px
-            </Text>
-          </Flex>
-        )}
-      </Flex>
-    </FormGuideline>
-    <Uploader
-      value={value}
-      className={className}
-      ref={ref}
-      onDrop={onDrop}
-      onRemove={() => {
-        console.log('removed')
-      }}
-      size={size}
-      {...args}
-    />
-  </FormControl>
-)
-SmallWithValue.args = {
-  size: UPLOADER_SIZE.SM,
-  value: {
-    id: 'ID1',
-    name: 'Storybook Image',
-    size: '1048576',
-    url: thumbnail,
-    type: 'image/jpeg',
-  },
-}
-export const CircleWithValue: StoryFn<UploaderProps> = ({
-  onDrop,
-  className,
-  value,
-  ref,
-  size,
-  ...args
-}) => (
-  <FormControl {...args} maxWidth="184px">
-    <FormLabel htmlFor="name" label="Label">
-      {!args.required && (
-        <Box as="span" color="gray.500">
-          facultatif
-        </Box>
-      )}
-    </FormLabel>
-    <FormGuideline>
-      <Flex direction="row" wrap="wrap" mb={2}>
-        {args.format && (
-          <Flex
-            as="span"
-            flexDirection="row"
-            marginRight={1}
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Format supporté :
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {Array.isArray(args.format)
-                ? args.format.join(', ')
-                : args.format}
-            </Text>
-          </Flex>
-        )}
-        <Flex
-          as="span"
-          flexDirection="row"
-          marginRight={1}
-          fontSize={CapUIFontSize.BodySmall}
-          lineHeight={CapUILineHeight.S}
-          color="gray.500"
-        >
-          Poids max:
-          <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-            {btomg(args.maxSize)}mo
-          </Text>
-        </Flex>
-        {args.minResolution && (
-          <Flex
-            as="span"
-            flexDirection="row"
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Taille min:
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {args.minResolution.width}x{args.minResolution.height}px
-            </Text>
-          </Flex>
-        )}
-      </Flex>
-    </FormGuideline>
-    <Uploader
-      value={value}
-      className={className}
-      ref={ref}
-      onDrop={onDrop}
-      onRemove={() => {
-        console.log('removed')
-      }}
-      size={size}
-      {...args}
-    />
-  </FormControl>
-)
-CircleWithValue.args = {
-  size: UPLOADER_SIZE.SM,
-  circle: true,
-  value: {
-    id: 'ID1',
-    name: 'Storybook Image',
-    size: '1048576',
-    url: thumbnail,
-    type: 'image/jpeg',
-  },
-}
-export const MultipleWithValue: StoryFn<UploaderProps> = ({
-  onDrop,
-  className,
-  value,
-  ref,
-  onDropRejected: onDropRejectedFunction,
-  onDropAccepted,
-  onFileDialogCancel,
-  size,
-  ...args
-}) => {
-  const [errors, setErrors] = React.useState<string[]>([
-    '- “image456.png” est trop lourd (12Mo).',
-    '- “visuelfinalfinal3.psd” n’est pas supporté (.psd).',
-  ])
+
+const MultipleUploaderWithErrors: React.FC<
+  UploaderProps & { initialErrors: string[]; title: string }
+> = ({ initialErrors, title, value, ...props }) => {
+  const [errors, setErrors] = React.useState<string[]>(initialErrors)
   const onDropRejected = (fileRejections: FileRejection[]) => {
     const mainError = fileRejections[0].errors[0]
     const fileName = fileRejections[0].file.name
     const fileExtension = fileRejections[0].file.type.split('/')[1]
-    if (args.maxSize && mainError.code === ErrorCode.FileTooLarge) {
+    if (props.maxSize && mainError.code === ErrorCode.FileTooLarge) {
       setErrors([
         ...errors,
         `- “${fileName}” est trop lourd (${btomg(
@@ -755,84 +172,21 @@ export const MultipleWithValue: StoryFn<UploaderProps> = ({
         )}).`,
       ])
     }
-    if (args.format && mainError.code === 'file-invalid-type') {
+    if (props.format && mainError.code === 'file-invalid-type') {
       setErrors([
         ...errors,
         `- “${fileName}” n’est pas supporté (${fileExtension}).`,
       ])
     }
   }
+
   return (
     <FormControl isInvalid>
-      <FormLabel htmlFor="name" label="Label">
-        {!args.required && (
-          <Box as="span" color="gray.500">
-            facultatif
-          </Box>
-        )}
-      </FormLabel>
-      <FormGuideline>
-        <Flex direction="row" wrap="wrap" mb={2}>
-          {args.format && (
-            <Flex
-              as="span"
-              flexDirection="row"
-              marginRight={1}
-              fontSize={CapUIFontSize.BodySmall}
-              lineHeight={CapUILineHeight.S}
-              color="gray.500"
-            >
-              Format supporté :
-              <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-                {Array.isArray(args.format)
-                  ? args.format.join(', ')
-                  : args.format}
-              </Text>
-            </Flex>
-          )}
-          <Flex
-            as="span"
-            flexDirection="row"
-            marginRight={1}
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Poids max:
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {btomg(args.maxSize)}mo
-            </Text>
-          </Flex>
-          {args.minResolution && (
-            <Flex
-              as="span"
-              flexDirection="row"
-              fontSize={CapUIFontSize.BodySmall}
-              lineHeight={CapUILineHeight.S}
-              color="gray.500"
-            >
-              Taille min:
-              <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-                {args.minResolution.width}x{args.minResolution.height}px
-              </Text>
-            </Flex>
-          )}
-        </Flex>
-      </FormGuideline>
-      <Uploader
-        value={value}
-        className={className}
-        {...args}
-        ref={ref}
-        onDrop={onDrop}
-        size={size}
-        onDropRejected={onDropRejected}
-      />
+      <UploaderLabel {...props} />
+      <Uploader {...props} value={value} onDropRejected={onDropRejected} />
       <FormErrorMessage>
         <InfoMessage variant="danger">
-          <InfoMessage.Title>
-            Les fichiers suivants n’ont pas pu être importés :
-          </InfoMessage.Title>
+          <InfoMessage.Title>{title}</InfoMessage.Title>
           {errors.map(error => (
             <InfoMessage.Content color="red.900" key={error}>
               {error}
@@ -853,53 +207,7 @@ export const MultipleWithValue: StoryFn<UploaderProps> = ({
   )
 }
 
-MultipleWithValue.args = {
-  size: UPLOADER_SIZE.LG,
-  showThumbnail: false,
-  multiple: true,
-  value: [
-    {
-      id: 'ID1',
-      name: 'Storybook Image 1',
-      size: '1048576',
-      url: thumbnail,
-      type: 'image/jpeg',
-    },
-    {
-      id: 'ID2',
-      name: 'Storybook Image 2',
-      size: '1048576',
-      url: thumbnail,
-      type: 'image/jpeg',
-    },
-    {
-      id: 'ID3',
-      name: 'Storybook Image 3',
-      size: '1048576',
-      url: thumbnail,
-      type: 'image/jpeg',
-    },
-    {
-      id: 'ID4',
-      name: 'Storybook Image 4',
-      size: '1048576',
-      url: thumbnail,
-      type: 'image/jpeg',
-    },
-  ],
-}
-
-export const UniqueWithError: StoryFn<UploaderProps> = ({
-  onDrop,
-  className,
-  value,
-  ref,
-  onDropRejected: onDropRejectedFunction,
-  onDropAccepted,
-  onFileDialogCancel,
-  size,
-  ...args
-}) => {
+const UniqueUploaderWithError: React.FC<UploaderProps> = props => {
   const [error, setError] = React.useState<string>(
     'Le fichier est trop lourd (12Mo).',
   )
@@ -907,85 +215,24 @@ export const UniqueWithError: StoryFn<UploaderProps> = ({
     const mainError = fileRejections[0].errors[0]
     const fileName = fileRejections[0].file.name
     const fileExtension = fileRejections[0].file.type.split('/')[1]
-    if (args.maxSize && mainError.code === ErrorCode.FileTooLarge) {
+    if (props.maxSize && mainError.code === ErrorCode.FileTooLarge) {
       setError(
         `⛔️  Le fichier est trop lourd (${btomg(
           fileRejections[0].file.size,
         )}).`,
       )
     }
-    if (args.format && mainError.code === 'file-invalid-type') {
+    if (props.format && mainError.code === 'file-invalid-type') {
       setError(`“${fileName}” n’est pas supporté (${fileExtension}).`)
     }
   }
 
   return (
     <FormControl isInvalid>
-      <FormLabel htmlFor="name" label="Label">
-        {!args.required && (
-          <Box as="span" color="gray.500">
-            facultatif
-          </Box>
-        )}
-      </FormLabel>
-      <FormGuideline>
-        <Flex direction="row" wrap="wrap" mb={2}>
-          {args.format && (
-            <Flex
-              as="span"
-              flexDirection="row"
-              marginRight={1}
-              fontSize={CapUIFontSize.BodySmall}
-              lineHeight={CapUILineHeight.S}
-              color="gray.500"
-            >
-              Format supporté :
-              <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-                {Array.isArray(args.format)
-                  ? args.format.join(', ')
-                  : args.format}
-              </Text>
-            </Flex>
-          )}
-          <Flex
-            as="span"
-            flexDirection="row"
-            marginRight={1}
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Poids max:
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {btomg(args.maxSize)}mo
-            </Text>
-          </Flex>
-          {args.minResolution && (
-            <Flex
-              as="span"
-              flexDirection="row"
-              fontSize={CapUIFontSize.BodySmall}
-              lineHeight={CapUILineHeight.S}
-              color="gray.500"
-            >
-              Taille min:
-              <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-                {args.minResolution.width}x{args.minResolution.height}px
-              </Text>
-            </Flex>
-          )}
-        </Flex>
-      </FormGuideline>
+      <UploaderLabel {...props} />
       <Uploader
-        value={value}
-        {...args}
-        className={className}
-        ref={ref}
-        onDrop={onDrop}
-        onRemove={() => {
-          console.log('removed')
-        }}
-        size={size}
+        {...props}
+        onRemove={onRemove}
         onDropRejected={onDropRejected}
       />
       <FormErrorMessage>
@@ -1002,155 +249,10 @@ export const UniqueWithError: StoryFn<UploaderProps> = ({
     </FormControl>
   )
 }
-UniqueWithError.args = {
-  value: {
-    id: 'ID1',
-    name: 'Storybook Image',
-    size: '1048576',
-    url: thumbnail,
-    type: 'image/jpeg',
-  },
-  required: false,
-  minResolution: undefined,
-  showThumbnail: true,
-  multiple: false,
-  maxSize: 1048576,
-}
 
-export const MultipleWithErrors: StoryFn<UploaderProps> = ({
-  onDrop,
-  className,
-  value,
-  ref,
-  onDropRejected: onDropRejectedFunction,
-  onDropAccepted,
-  onFileDialogCancel,
-  size,
-  ...args
-}) => {
-  const [errors, setErrors] = React.useState<string[]>([
-    '- “image456.png” est trop lourd (12Mo).',
-    '- “visuel final final3.psd” n’est pas supporté (.psd).',
-  ])
-  const onDropRejected = (fileRejections: FileRejection[]) => {
-    const mainError = fileRejections[0].errors[0]
-    const fileName = fileRejections[0].file.name
-    const fileExtension = fileRejections[0].file.type.split('/')[1]
-    if (args.maxSize && mainError.code === ErrorCode.FileTooLarge) {
-      setErrors([
-        ...errors,
-        `- “${fileName}” est trop lourd (${btomg(
-          fileRejections[0].file.size,
-        )}).`,
-      ])
-    }
-    if (args.format && mainError.code === 'file-invalid-type') {
-      setErrors([
-        ...errors,
-        `- “${fileName}” n’est pas supporté (${fileExtension}).`,
-      ])
-    }
-  }
-
-  return (
-    <FormControl isInvalid>
-      <FormLabel htmlFor="name" label="Label">
-        {!args.required && (
-          <Box as="span" color="gray.500">
-            facultatif
-          </Box>
-        )}
-      </FormLabel>
-      <FormGuideline>
-        <Flex direction="row" wrap="wrap" mb={2}>
-          {args.format && (
-            <Flex
-              as="span"
-              flexDirection="row"
-              marginRight={1}
-              fontSize={CapUIFontSize.BodySmall}
-              lineHeight={CapUILineHeight.S}
-              color="gray.500"
-            >
-              Format supporté :
-              <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-                {Array.isArray(args.format)
-                  ? args.format.join(', ')
-                  : args.format}
-              </Text>
-            </Flex>
-          )}
-          <Flex
-            as="span"
-            flexDirection="row"
-            marginRight={1}
-            fontSize={CapUIFontSize.BodySmall}
-            lineHeight={CapUILineHeight.S}
-            color="gray.500"
-          >
-            Poids max:
-            <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-              {btomg(args.maxSize)}mo
-            </Text>
-          </Flex>
-          {args.minResolution && (
-            <Flex
-              as="span"
-              flexDirection="row"
-              fontSize={CapUIFontSize.BodySmall}
-              lineHeight={CapUILineHeight.S}
-              color="gray.500"
-            >
-              Taille min:
-              <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-                {args.minResolution.width}x{args.minResolution.height}px
-              </Text>
-            </Flex>
-          )}
-        </Flex>
-      </FormGuideline>
-      <Uploader
-        value={value}
-        {...args}
-        className={className}
-        ref={ref}
-        onDrop={onDrop}
-        onDropRejected={onDropRejected}
-        size={size}
-      />
-      <FormErrorMessage>
-        <InfoMessage variant="danger">
-          <InfoMessage.Title>
-            ⛔️ Les fichiers suivants n’ont pas pu être importés :
-          </InfoMessage.Title>
-          {errors.map(error => (
-            <InfoMessage.Content color="red.900" key={error}>
-              {error}
-            </InfoMessage.Content>
-          ))}
-        </InfoMessage>
-      </FormErrorMessage>
-    </FormControl>
-  )
-}
-MultipleWithErrors.args = {
-  required: false,
-  minResolution: undefined,
-  showThumbnail: false,
-  multiple: true,
-  maxSize: 1048576,
-}
-export const UniqueWithWarning: StoryFn<UploaderProps> = ({
-  onDrop: externalOnDrop,
-  className,
-  value,
-  ref,
-  onDropRejected: onDropRejectedFunction,
-  onDropAccepted,
-  onFileDialogCancel,
+const UniqueUploaderWithWarning: React.FC<UploaderProps> = ({
   minResolution,
-  size,
-  ...args
+  ...props
 }) => {
   const [warning, setWarning] = React.useState<string | null>(
     '⚠️ La qualité de cette image est très faible.',
@@ -1183,76 +285,14 @@ export const UniqueWithWarning: StoryFn<UploaderProps> = ({
   }
 
   return (
-    <Flex direction="row" gap={2}>
+    <Flex direction="row" wrap="wrap" gap={2}>
       <FormControl isInvalid={false}>
-        <FormLabel htmlFor="name" label="Label">
-          {!args.required && (
-            <Box as="span" color="gray.500">
-              facultatif
-            </Box>
-          )}
-        </FormLabel>
-        <FormGuideline>
-          <Flex direction="row" wrap="wrap" mb={2}>
-            {args.format && (
-              <Flex
-                as="span"
-                flexDirection="row"
-                marginRight={1}
-                fontSize={CapUIFontSize.BodySmall}
-                lineHeight={CapUILineHeight.S}
-                color="gray.500"
-              >
-                Format supporté :
-                <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-                  {Array.isArray(args.format)
-                    ? args.format.join(', ')
-                    : args.format}
-                </Text>
-              </Flex>
-            )}
-            <Flex
-              as="span"
-              flexDirection="row"
-              marginRight={1}
-              fontSize={CapUIFontSize.BodySmall}
-              lineHeight={CapUILineHeight.S}
-              color="gray.500"
-            >
-              Poids max:
-              <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-                {btomg(args.maxSize)}mo
-              </Text>
-            </Flex>
-            {minResolution && (
-              <Flex
-                as="span"
-                flexDirection="row"
-                fontSize={CapUIFontSize.BodySmall}
-                lineHeight={CapUILineHeight.S}
-                color="gray.500"
-              >
-                Taille min:
-                <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-                  {minResolution.width}x{minResolution.height}px
-                </Text>
-              </Flex>
-            )}
-          </Flex>
-        </FormGuideline>
+        <UploaderLabel {...props} minResolution={minResolution} />
         <Uploader
-          value={value}
-          {...args}
-          className={className}
-          ref={ref}
+          {...props}
+          value={imageValue(lowQualityThumbnail)}
           onDrop={onDrop}
-          onDropAccepted={onDropAccepted}
-          onFileDialogCancel={onFileDialogCancel}
-          onDropRejected={onDropRejectedFunction}
-          size={size}
-          onRemove={() => {
-            console.log('removed')
-          }}
+          onRemove={onRemove}
         />
         {warning && (
           <InfoMessage variant="warning">
@@ -1261,79 +301,12 @@ export const UniqueWithWarning: StoryFn<UploaderProps> = ({
         )}
       </FormControl>
       <FormControl isInvalid={false}>
-        <FormLabel htmlFor="name" label="Label">
-          {!args.required && (
-            <Box as="span" color="gray.500">
-              facultatif
-            </Box>
-          )}
-        </FormLabel>
-        <FormGuideline>
-          <Flex direction="row" wrap="wrap" mb={2}>
-            {args.format && (
-              <Flex
-                as="span"
-                flexDirection="row"
-                marginRight={1}
-                fontSize={CapUIFontSize.BodySmall}
-                lineHeight={CapUILineHeight.S}
-                color="gray.500"
-              >
-                Format supporté :
-                <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-                  {Array.isArray(args.format)
-                    ? args.format.join(', ')
-                    : args.format}
-                </Text>
-              </Flex>
-            )}
-            <Flex
-              as="span"
-              flexDirection="row"
-              marginRight={1}
-              fontSize={CapUIFontSize.BodySmall}
-              lineHeight={CapUILineHeight.S}
-              color="gray.500"
-            >
-              Poids max:
-              <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-                {btomg(args.maxSize)}mo
-              </Text>
-            </Flex>
-            {minResolution && (
-              <Flex
-                as="span"
-                flexDirection="row"
-                fontSize={CapUIFontSize.BodySmall}
-                lineHeight={CapUILineHeight.S}
-                color="gray.500"
-              >
-                Taille min:
-                <Text lineHeight={CapUILineHeight.S} color="gray.700" ml={1}>
-                  {minResolution.width}x{minResolution.height}px
-                </Text>
-              </Flex>
-            )}
-          </Flex>
-        </FormGuideline>
+        <UploaderLabel {...props} minResolution={minResolution} />
         <Uploader
-          value={{
-            id: 'ID1',
-            name: 'Storybook Image',
-            size: '1048576',
-            url: largeThumbnail,
-            type: 'image/jpeg',
-          }}
-          {...args}
-          onRemove={() => {
-            console.log('removed')
-          }}
-          className={className}
-          ref={ref}
+          {...props}
+          value={imageValue(largeThumbnail)}
           onDrop={onDrop}
-          onDropAccepted={onDropAccepted}
-          onFileDialogCancel={onFileDialogCancel}
-          onDropRejected={onDropRejectedFunction}
+          onRemove={onRemove}
         />
         {warning && (
           <InfoMessage variant="warning">
@@ -1346,94 +319,211 @@ export const UniqueWithWarning: StoryFn<UploaderProps> = ({
     </Flex>
   )
 }
-UniqueWithWarning.args = {
-  required: false,
-  minResolution: { width: 170, height: 170 },
-  showThumbnail: true,
-  multiple: false,
-  value: {
-    id: 'ID1',
-    name: 'Storybook Image',
-    size: '1048576',
-    url: lowQualityThumbnail,
-    type: 'image/jpeg',
-  },
+
+const FullWidthModal = () => {
+  const onDrop = (
+    acceptedFiles: File[],
+    fileRejections: FileRejection[],
+    event: DropEvent,
+  ) => {
+    console.log(acceptedFiles, fileRejections, event)
+  }
+  const wording = {
+    uploaderPrompt: '',
+    uploaderLoadingPrompt: '',
+    fileDeleteLabel: '',
+  }
+
+  return (
+    <Modal
+      ariaLabel="With & without isFullWidth property"
+      ariaLabelledby="modal-title"
+      size={CapUIModalSize.Xl}
+      disclosure={<Button>Check display within modal</Button>}
+    >
+      {({ hide }) => (
+        <>
+          <Modal.Header closeIconLabel="Fermer">
+            <Heading id="modal-title">
+              With & without isFullWidth property
+            </Heading>
+          </Modal.Header>
+          <Modal.Body width={'100%'} display={'flex'} gap={4}>
+            <Flex direction={'column'}>
+              <FormGuideline>With the `isFullWidth` property</FormGuideline>
+              <Uploader
+                isFullWidth
+                className={'cap-uploader'}
+                format={'image/*'}
+                onDrop={onDrop}
+                wording={wording}
+              />
+            </Flex>
+            <Flex direction={'column'}>
+              <FormGuideline>Without the `isFullWidth` property</FormGuideline>
+              <Uploader
+                className={'cap-uploader'}
+                format={'image/*'}
+                onDrop={onDrop}
+                wording={wording}
+              />
+            </Flex>
+          </Modal.Body>
+          <Modal.Footer>
+            <Button
+              variant="secondary"
+              variantColor="primary"
+              variantSize="big"
+              onClick={hide}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="primary"
+              variantColor="primary"
+              variantSize="big"
+              onClick={hide}
+            >
+              Validate
+            </Button>
+          </Modal.Footer>
+        </>
+      )}
+    </Modal>
+  )
 }
 
-export const FullWidth: StoryFn<ModalProps> = args => (
-  <Modal {...args} ariaLabelledby="modal-title" size={CapUIModalSize.Xl}>
-    {({ hide }) => (
-      <>
-        <Modal.Header closeIconLabel="Fermer">
-          <Heading id="modal-title">
-            With & without isFullWidth property
-          </Heading>
-        </Modal.Header>
-        <Modal.Body width={'100%'} display={'flex'} gap={4}>
-          <Flex direction={'column'}>
-            <FormGuideline>With the `isFullWidth` property</FormGuideline>
-            <Uploader
-              isFullWidth
-              className={'cap-uploader'}
-              format={'image/*'}
-              onDrop={(
-                acceptedFiles: File[],
-                fileRejections: FileRejection[],
-                event: DropEvent,
-              ) => {
-                console.log(acceptedFiles, fileRejections, event)
-              }}
-              wording={{
-                uploaderPrompt: '',
-                uploaderLoadingPrompt: '',
-                fileDeleteLabel: '',
-              }}
-            />
-          </Flex>
-          <Flex direction={'column'}>
-            <FormGuideline>Without the `isFullWidth` property</FormGuideline>
-            <Uploader
-              className={'cap-uploader'}
-              format={'image/*'}
-              onDrop={(
-                acceptedFiles: File[],
-                fileRejections: FileRejection[],
-                event: DropEvent,
-              ) => {
-                console.log(acceptedFiles, fileRejections, event)
-              }}
-              wording={{
-                uploaderPrompt: '',
-                uploaderLoadingPrompt: '',
-                fileDeleteLabel: '',
-              }}
-            />
-          </Flex>
-        </Modal.Body>
-        <Modal.Footer>
-          <Button
-            variant="secondary"
-            variantColor="primary"
-            variantSize="big"
-            onClick={hide}
-          >
-            Cancel
-          </Button>
-          <Button
-            variant="primary"
-            variantColor="primary"
-            variantSize="big"
-            onClick={hide}
-          >
-            Validate
-          </Button>
-        </Modal.Footer>
-      </>
-    )}
-  </Modal>
+export const Default: StoryFn<UploaderProps> = args => (
+  <StoryContainer>
+    <StorySection title="Large">
+      <UploaderField {...args} size={UPLOADER_SIZE.LG} />
+    </StorySection>
+
+    <StorySection title="Medium">
+      <UploaderField {...args} size={UPLOADER_SIZE.MD} maxWidth="240px" />
+    </StorySection>
+
+    <StorySection title="Small">
+      <UploaderField {...args} size={UPLOADER_SIZE.SM} maxWidth="184px" />
+    </StorySection>
+
+    <StorySection title="Circle">
+      <UploaderField
+        {...args}
+        size={UPLOADER_SIZE.SM}
+        circle
+        maxWidth="184px"
+      />
+    </StorySection>
+
+    <StorySection title="Full width (within a modal)">
+      <Box>
+        <FullWidthModal />
+      </Box>
+    </StorySection>
+  </StoryContainer>
 )
 
-FullWidth.args = {
-  disclosure: <Button>Check display within modal</Button>,
-  size: CapUIModalSize.Md,
-}
+export const WithValue: StoryFn<UploaderProps> = args => (
+  <StoryContainer>
+    <StorySection title="Large">
+      <UploaderField
+        {...args}
+        size={UPLOADER_SIZE.LG}
+        value={imageValue(thumbnail)}
+        onRemove={onRemove}
+      />
+    </StorySection>
+
+    <StorySection title="Medium">
+      <UploaderField
+        {...args}
+        size={UPLOADER_SIZE.MD}
+        maxWidth="240px"
+        value={imageValue(thumbnail)}
+        onRemove={onRemove}
+      />
+    </StorySection>
+
+    <StorySection title="Small">
+      <UploaderField
+        {...args}
+        size={UPLOADER_SIZE.SM}
+        maxWidth="184px"
+        value={imageValue(thumbnail)}
+        onRemove={onRemove}
+      />
+    </StorySection>
+
+    <StorySection title="Circle">
+      <UploaderField
+        {...args}
+        size={UPLOADER_SIZE.SM}
+        circle
+        maxWidth="184px"
+        value={imageValue(thumbnail)}
+        onRemove={onRemove}
+      />
+    </StorySection>
+
+    <StorySection title="Multiple">
+      <MultipleUploaderWithErrors
+        {...args}
+        size={UPLOADER_SIZE.LG}
+        showThumbnail={false}
+        multiple
+        value={[1, 2, 3, 4].map(index => ({
+          ...imageValue(thumbnail, `Storybook Image ${index}`),
+          id: `ID${index}`,
+        }))}
+        title="Les fichiers suivants n’ont pas pu être importés :"
+        initialErrors={[
+          '- “image456.png” est trop lourd (12Mo).',
+          '- “visuelfinalfinal3.psd” n’est pas supporté (.psd).',
+        ]}
+      />
+    </StorySection>
+  </StoryContainer>
+)
+
+export const WithErrorsAndWarnings: StoryFn<UploaderProps> = args => (
+  <StoryContainer>
+    <StorySection title="Unique with error">
+      <UniqueUploaderWithError
+        {...args}
+        value={imageValue(thumbnail)}
+        required={false}
+        minResolution={undefined}
+        showThumbnail
+        multiple={false}
+        maxSize={1048576}
+      />
+    </StorySection>
+
+    <StorySection title="Multiple with errors">
+      <MultipleUploaderWithErrors
+        {...args}
+        required={false}
+        minResolution={undefined}
+        showThumbnail={false}
+        multiple
+        maxSize={1048576}
+        title="⛔️ Les fichiers suivants n’ont pas pu être importés :"
+        initialErrors={[
+          '- “image456.png” est trop lourd (12Mo).',
+          '- “visuel final final3.psd” n’est pas supporté (.psd).',
+        ]}
+      />
+    </StorySection>
+
+    <StorySection title="Unique with warning">
+      <UniqueUploaderWithWarning
+        {...args}
+        required={false}
+        minResolution={{ width: 170, height: 170 }}
+        showThumbnail
+        multiple={false}
+      />
+    </StorySection>
+  </StoryContainer>
+)

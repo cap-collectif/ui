@@ -1,6 +1,8 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
 import * as React from 'react'
 
+import { Divider } from '../../divider'
+import { Flex } from '../../layout/Flex'
 import { CapInputSize } from '../enums'
 import { FormControl } from '../formControl'
 import FormErrorMessage from '../formErrorMessage/FormErrorMessage'
@@ -31,6 +33,7 @@ const meta: Meta = {
     variantSize: CapInputSize.Sm,
     value: null,
     isOutsideRange: true,
+    errorMessage: 'Error info.',
   },
   parameters: {
     controls: { expanded: true },
@@ -38,26 +41,39 @@ const meta: Meta = {
 }
 export default meta
 
-export const Default: StoryFn<Args> = args => {
-  return <HourInput {...args} />
-}
+const StorySection: React.FC<{
+  title: string
+  children: React.ReactNode
+}> = ({ title, children }) => (
+  <Flex direction="column" gap="md" width="100%">
+    <Divider width="100%">{title}</Divider>
+    {children}
+  </Flex>
+)
 
-export const Disabled: StoryFn<Args> = args => {
-  return <HourInput {...args} />
-}
-Disabled.args = {
-  isDisabled: true,
-}
+const StoryContainer: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
+  <Flex direction="column" gap="xl" maxWidth="600px">
+    {children}
+  </Flex>
+)
 
-export const WithError: StoryFn<Args> = ({ errorMessage, ...args }) => {
-  return (
-    <FormControl {...args}>
+export const Default: StoryFn<Args> = ({ errorMessage, ...args }) => (
+  <StoryContainer>
+    <StorySection title="Default">
       <HourInput {...args} />
-      <FormErrorMessage>{errorMessage}</FormErrorMessage>
-    </FormControl>
-  )
-}
-WithError.args = {
-  isInvalid: true,
-  errorMessage: 'Error info.',
-}
+    </StorySection>
+
+    <StorySection title="Disabled">
+      <HourInput {...args} isDisabled />
+    </StorySection>
+
+    <StorySection title="With error">
+      <FormControl {...args} isInvalid>
+        <HourInput {...args} isInvalid />
+        <FormErrorMessage>{errorMessage}</FormErrorMessage>
+      </FormControl>
+    </StorySection>
+  </StoryContainer>
+)
