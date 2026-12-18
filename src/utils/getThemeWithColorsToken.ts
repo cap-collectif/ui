@@ -605,10 +605,12 @@ const accordionColors = (theme: CapUITheme) => ({
       border: {
         default: theme.colors.transparent,
         active: theme.colors.transparent,
+        disable: theme.colors.transparent,
       },
       background: {
         default: theme.colors.white,
         active: theme.colors.white,
+        disable: theme.colors.white,
       },
       icon: {
         default: theme.colors.gray.base,
