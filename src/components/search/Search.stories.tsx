@@ -2,7 +2,9 @@ import { Meta, StoryFn } from '@storybook/react-webpack5'
 import * as React from 'react'
 
 import { Button } from '../button'
+import { Divider } from '../divider'
 import { CapInputSize, FormControl, FormLabel } from '../form'
+import { Flex } from '../layout/Flex'
 import Search from './Search'
 
 type Args = {
@@ -38,53 +40,23 @@ const colourOptions = [
 
 export default meta
 
-export const Default: StoryFn<Args> = ({ ...args }) => (
-  <>
-    <FormLabel label="Label" mb={1} />
-    <Search
-      onChange={() => {}}
-      inputId="color"
-      {...args}
-      inputTitle="titre de la recherche"
-    />
-  </>
+const StorySection: React.FC<{
+  title: string
+  children: React.ReactNode
+}> = ({ title, children }) => (
+  <Flex direction="column" gap="md" width="100%">
+    <Divider width="100%">{title}</Divider>
+    {children}
+  </Flex>
 )
 
-export const Loading: StoryFn<Args> = ({ ...args }) => (
-  <>
-    <FormLabel label="Label" mb={1} />
-    <Search
-      value="Budget participatif"
-      isLoading
-      inputId="color"
-      onChange={() => {}}
-      {...args}
-    />
-  </>
+const StoryContainer: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
+  <Flex direction="column" gap="xl" maxWidth="600px">
+    {children}
+  </Flex>
 )
-
-export const Disabled: StoryFn<Args> = ({ ...args }) => (
-  <>
-    <FormControl isDisabled>
-      <FormLabel label="Label" mb={1} />
-      <Search inputId="color" onChange={() => {}} {...args} />
-    </FormControl>
-  </>
-)
-
-export const Controlled: StoryFn<Args> = () => {
-  const [value, setValue] = React.useState('')
-
-  return (
-    <>
-      <FormLabel label="Label" mb={1} />
-      <Search inputId="color" onChange={setValue} value={value} />
-      <Button mt={4} onClick={() => setValue('')}>
-        Controlled Clear
-      </Button>
-    </>
-  )
-}
 
 const promiseOptions = () =>
   new Promise(resolve => {
@@ -93,32 +65,80 @@ const promiseOptions = () =>
     }, 1000)
   })
 
-export const WithSuggestions: StoryFn<Args> = ({ ...args }) => (
-  <>
-    <FormLabel label="Label" mb={1} />
-    <Search
-      onChange={() => {}}
-      inputId="color"
-      loadOptions={promiseOptions}
-      defaultOptions
-      cacheOptions
-      {...args}
-    />
-  </>
-)
+const ControlledSearch: React.FC = () => {
+  const [value, setValue] = React.useState('')
 
-export const AsField: StoryFn<Args> = ({ ...args }) => (
-  <FormControl>
-    <FormLabel label="Label" mb={1} />
-    <Search
-      {...args}
-      inputId="color"
-      loadOptions={promiseOptions}
-      defaultOptions
-      cacheOptions
-      filterOption={(option, input) => {
-        return option.label.toLowerCase().includes(input.toLowerCase())
-      }}
-    />
-  </FormControl>
+  return (
+    <>
+      <FormLabel label="Label" mb={1} />
+      <Search inputId="search-controlled" onChange={setValue} value={value} />
+      <Button mt={4} alignSelf="flex-start" onClick={() => setValue('')}>
+        Controlled Clear
+      </Button>
+    </>
+  )
+}
+
+export const Default: StoryFn<Args> = ({ ...args }) => (
+  <StoryContainer>
+    <StorySection title="Default">
+      <FormLabel label="Label" mb={1} />
+      <Search
+        onChange={() => {}}
+        inputId="search-default"
+        {...args}
+        inputTitle="titre de la recherche"
+      />
+    </StorySection>
+
+    <StorySection title="Loading">
+      <FormLabel label="Label" mb={1} />
+      <Search
+        value="Budget participatif"
+        isLoading
+        inputId="search-loading"
+        onChange={() => {}}
+        {...args}
+      />
+    </StorySection>
+
+    <StorySection title="Disabled">
+      <FormControl isDisabled>
+        <FormLabel label="Label" mb={1} />
+        <Search inputId="search-disabled" onChange={() => {}} {...args} />
+      </FormControl>
+    </StorySection>
+
+    <StorySection title="Controlled">
+      <ControlledSearch />
+    </StorySection>
+
+    <StorySection title="With suggestions">
+      <FormLabel label="Label" mb={1} />
+      <Search
+        onChange={() => {}}
+        inputId="search-suggestions"
+        loadOptions={promiseOptions}
+        defaultOptions
+        cacheOptions
+        {...args}
+      />
+    </StorySection>
+
+    <StorySection title="As field">
+      <FormControl>
+        <FormLabel label="Label" mb={1} />
+        <Search
+          {...args}
+          inputId="search-field"
+          loadOptions={promiseOptions}
+          defaultOptions
+          cacheOptions
+          filterOption={(option, input) => {
+            return option.label.toLowerCase().includes(input.toLowerCase())
+          }}
+        />
+      </FormControl>
+    </StorySection>
+  </StoryContainer>
 )

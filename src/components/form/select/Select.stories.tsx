@@ -116,13 +116,13 @@ const promiseOptions = (inputValue: string) =>
     }, 1000)
   })
 
-export const Default: StoryFn<Args> = ({
+const DefaultSections: React.FC<Args> = ({
   errorMessage,
   placeholder,
   menuIsOpen,
   ...args
 }) => (
-  <StoryContainer>
+  <>
     <StorySection title="Default">
       <FormControl {...args} width="500px">
         <FormLabel label="Choisissez une couleur :" />
@@ -169,16 +169,16 @@ export const Default: StoryFn<Args> = ({
         <FormErrorMessage>{errorMessage}</FormErrorMessage>
       </FormControl>
     </StorySection>
-  </StoryContainer>
+  </>
 )
 
-export const Multi: StoryFn<Args> = ({
+const MultiSections: React.FC<Args> = ({
   errorMessage,
   placeholder,
   menuIsOpen,
   ...args
 }) => (
-  <StoryContainer>
+  <>
     <StorySection title="Multi">
       <FormControl {...args} width="500px">
         <FormLabel label="Choisissez DES couleurs :" />
@@ -211,11 +211,11 @@ export const Multi: StoryFn<Args> = ({
         <FormErrorMessage>{errorMessage}</FormErrorMessage>
       </FormControl>
     </StorySection>
-  </StoryContainer>
+  </>
 )
 
-export const Readonly: StoryFn<Args> = ({ errorMessage, ...args }) => (
-  <StoryContainer>
+const ReadonlySections: React.FC<Args> = ({ errorMessage, ...args }) => (
+  <>
     <StorySection title="Select with readonly styles">
       <FormControl {...args} isReadonly width="500px">
         <FormLabel label="Choisissez une couleur :" />
@@ -242,10 +242,10 @@ export const Readonly: StoryFn<Args> = ({ errorMessage, ...args }) => (
         />
       </FormControl>
     </StorySection>
-  </StoryContainer>
+  </>
 )
 
-export const Creatable: StoryFn<Args> = ({
+const CreatableSections: React.FC<Args> = ({
   errorMessage,
   placeholder,
   menuIsOpen,
@@ -261,7 +261,7 @@ export const Creatable: StoryFn<Args> = ({
   )
 
   return (
-    <StoryContainer>
+    <>
       <StorySection title="Creatable">
         <FormControl {...args} width="500px">
           <FormLabel label="Choisissez ou créez une adresse mail :" />
@@ -329,11 +329,11 @@ export const Creatable: StoryFn<Args> = ({
           <FormErrorMessage>{errorMessage}</FormErrorMessage>
         </FormControl>
       </StorySection>
-    </StoryContainer>
+    </>
   )
 }
 
-export const Async: StoryFn<Args> = ({
+const AsyncSections: React.FC<Args> = ({
   errorMessage,
   placeholder,
   menuIsOpen,
@@ -342,7 +342,7 @@ export const Async: StoryFn<Args> = ({
   const [value, setValue] = React.useState<SelectValue | null>(null)
 
   return (
-    <StoryContainer>
+    <>
       <StorySection title="Async">
         <FormControl {...args} width="500px">
           <FormLabel label="Async quoi :" />
@@ -381,6 +381,16 @@ export const Async: StoryFn<Args> = ({
           <FormErrorMessage>{errorMessage}</FormErrorMessage>
         </FormControl>
       </StorySection>
-    </StoryContainer>
+    </>
   )
 }
+
+export const Default: StoryFn<Args> = args => (
+  <StoryContainer>
+    <DefaultSections {...args} />
+    <MultiSections {...args} />
+    <ReadonlySections {...args} />
+    <CreatableSections {...args} />
+    <AsyncSections {...args} />
+  </StoryContainer>
+)

@@ -164,12 +164,12 @@ const ModalThree: React.FC = () => {
   )
 }
 
-export const Default: StoryFn<MultiStepModalProps> = () => (
+const DefaultMultiStepModal: React.FC = () => (
   <MultiStepModal
     ariaLabel="Multi step modal"
     disclosure={
       <Button variant="primary" variantSize="medium">
-        Open modal
+        Default
       </Button>
     }
     size={CapUIModalSize.Md}
@@ -205,7 +205,7 @@ const ModalConditionalOne: React.FC<{ setDisplayStep: () => void }> = ({
   )
 }
 
-export const ConditionalStep: StoryFn<MultiStepModalProps> = () => {
+const ConditionalStepMultiStepModal: React.FC = () => {
   const [displayStep, setDisplayStep] = React.useState(true)
 
   return (
@@ -213,7 +213,7 @@ export const ConditionalStep: StoryFn<MultiStepModalProps> = () => {
       ariaLabel="Multi step modal"
       disclosure={
         <Button variant="primary" variantSize="medium">
-          Open modal
+          Conditional step
         </Button>
       }
       size={CapUIModalSize.Md}
@@ -330,7 +330,7 @@ const Step = ({
   )
 }
 
-export const FullScreen: StoryFn<MultiStepModalProps> = () => {
+const FullScreenMultiStepModal: React.FC = () => {
   const [show, setShow] = React.useState(false)
 
   return (
@@ -340,7 +340,7 @@ export const FullScreen: StoryFn<MultiStepModalProps> = () => {
         variantSize="medium"
         onClick={() => setShow(true)}
       >
-        Valider ma participation
+        Full screen
       </Button>
       <MultiStepModal
         ariaLabel="Fullscreen"
@@ -388,3 +388,11 @@ export const FullScreen: StoryFn<MultiStepModalProps> = () => {
     </>
   )
 }
+
+export const Default: StoryFn<MultiStepModalProps> = () => (
+  <Flex gap="md" wrap="wrap">
+    <DefaultMultiStepModal />
+    <ConditionalStepMultiStepModal />
+    <FullScreenMultiStepModal />
+  </Flex>
+)

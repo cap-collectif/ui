@@ -3,7 +3,9 @@ import * as React from 'react'
 
 import { Avatar } from '../avatar'
 import Button from '../button/Button'
+import { Divider } from '../divider'
 import { CapUIIcon, Icon } from '../icon'
+import { Flex } from '../layout/Flex'
 import { Text } from '../typography'
 import Menu, { MenuProps } from './Menu'
 import { MenuValue } from './Menu.context'
@@ -29,7 +31,25 @@ const meta: Meta = {
 
 export default meta
 
-export const Default: StoryFn<MenuProps> = args => (
+const StorySection: React.FC<{
+  title: string
+  children: React.ReactNode
+}> = ({ title, children }) => (
+  <Flex direction="column" gap="md" width="100%" align="flex-start">
+    <Divider width="100%">{title}</Divider>
+    {children}
+  </Flex>
+)
+
+const StoryContainer: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
+  <Flex direction="column" gap="xl">
+    {children}
+  </Flex>
+)
+
+const DefaultMenu: React.FC<MenuProps> = args => (
   <Menu {...args}>
     <Menu.List>
       <Menu.Item onClick={() => alert('Hello')}>Button</Menu.Item>
@@ -48,7 +68,7 @@ export const Default: StoryFn<MenuProps> = args => (
   </Menu>
 )
 
-export const WithOptionGroup: StoryFn<MenuProps> = args => {
+const MenuWithOptionGroup: React.FC<MenuProps> = args => {
   const [sorting, setSorting] = React.useState<string>('asc')
   const [filters, setFilters] = React.useState<string[]>(['blue'])
 
@@ -110,7 +130,7 @@ export const WithOptionGroup: StoryFn<MenuProps> = args => {
   )
 }
 
-export const WithSelectOption: StoryFn<MenuProps> = args => {
+const MenuWithSelectOption: React.FC<MenuProps> = args => {
   const languages = [
     {
       value: 'fr-FR',
@@ -142,8 +162,31 @@ export const WithSelectOption: StoryFn<MenuProps> = args => {
     </Menu>
   )
 }
-WithSelectOption.args = {
-  disclosure: (
-    <Button variant="primary" variantColor="primary" variantSize="small" />
-  ),
-}
+
+export const Default: StoryFn<MenuProps> = args => (
+  <StoryContainer>
+    <StorySection title="Default">
+      <DefaultMenu {...args} disclosure={<Button>Default</Button>} />
+    </StorySection>
+
+    <StorySection title="With option group">
+      <MenuWithOptionGroup
+        {...args}
+        disclosure={<Button>With option group</Button>}
+      />
+    </StorySection>
+
+    <StorySection title="With select option">
+      <MenuWithSelectOption
+        {...args}
+        disclosure={
+          <Button
+            variant="primary"
+            variantColor="primary"
+            variantSize="small"
+          />
+        }
+      />
+    </StorySection>
+  </StoryContainer>
+)

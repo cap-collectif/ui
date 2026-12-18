@@ -1,6 +1,8 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
+import * as React from 'react'
 
 import Button from '../button/Button'
+import { Divider } from '../divider'
 import { Flex } from '../layout/Flex'
 import { Text } from '../typography/Text'
 import { clearToasts, toast, Toast, ToastProps } from './index'
@@ -25,7 +27,25 @@ const meta: Meta = {
 
 export default meta
 
-export const Default: StoryFn<ToastProps> = args => (
+const StorySection: React.FC<{
+  title: string
+  children: React.ReactNode
+}> = ({ title, children }) => (
+  <Flex direction="column" gap="md" width="100%" align="flex-start">
+    <Divider width="100%">{title}</Divider>
+    {children}
+  </Flex>
+)
+
+const StoryContainer: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
+  <Flex direction="column" gap="xl">
+    {children}
+  </Flex>
+)
+
+const VariantButtons: React.FC<ToastProps> = args => (
   <Flex direction={['column', 'row']} gridGap={2} wrap="wrap">
     <Button
       variant="primary"
@@ -138,7 +158,7 @@ export const Default: StoryFn<ToastProps> = args => (
   </Flex>
 )
 
-export const WithLink: StoryFn<ToastProps> = () => (
+const WithLinkButtons: React.FC = () => (
   <Flex direction={['column', 'row']} gridGap={2} wrap="wrap">
     <Button
       variant="primary"
@@ -208,7 +228,7 @@ export const WithLink: StoryFn<ToastProps> = () => (
   </Flex>
 )
 
-export const WithPosition: StoryFn<ToastProps> = () => (
+const WithPositionButtons: React.FC = () => (
   <Flex direction={['column', 'row']} gridGap={2} wrap="wrap">
     <Button
       variant="primary"
@@ -289,4 +309,20 @@ export const WithPosition: StoryFn<ToastProps> = () => (
       Notify bottom right
     </Button>
   </Flex>
+)
+
+export const Default: StoryFn<ToastProps> = args => (
+  <StoryContainer>
+    <StorySection title="Default">
+      <VariantButtons {...args} />
+    </StorySection>
+
+    <StorySection title="With link">
+      <WithLinkButtons />
+    </StorySection>
+
+    <StorySection title="With position">
+      <WithPositionButtons />
+    </StorySection>
+  </StoryContainer>
 )

@@ -1,5 +1,8 @@
 import type { Meta, StoryFn } from '@storybook/react-webpack5'
+import * as React from 'react'
 
+import { Divider } from '../divider'
+import { Flex } from '../layout/Flex'
 import { Switch, SwitchProps } from './Switch'
 
 const meta: Meta<SwitchProps> = {
@@ -12,28 +15,54 @@ const meta: Meta<SwitchProps> = {
 
 export default meta
 
-export const Default: StoryFn = args => <Switch {...args} id="switch-1" />
-
-export const Checked: StoryFn = args => <Switch {...args} id="switch-1" checked />
-
-export const WithLabel: StoryFn = args => (
-  <Switch {...args} id="switch-1">
-    Toggle
-  </Switch>
+const StorySection: React.FC<{
+  title: string
+  children: React.ReactNode
+}> = ({ title, children }) => (
+  <Flex direction="column" gap="md" width="100%" align="flex-start">
+    <Divider width="100%">{title}</Divider>
+    {children}
+  </Flex>
 )
 
-export const WithLabelLeft: StoryFn = args => (
-  <Switch {...args} id="switch-1" direction="row-reverse">
-    Toggle
-  </Switch>
+const StoryContainer: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
+  <Flex direction="column" gap="xl" maxWidth="600px">
+    {children}
+  </Flex>
 )
 
-export const Disabled: StoryFn = () => (
-  <Switch isDisabled id="switch-1">
-    Toggle
-  </Switch>
-)
+export const Default: StoryFn = args => (
+  <StoryContainer>
+    <StorySection title="Default">
+      <Switch {...args} id="switch-default" />
+    </StorySection>
 
-export const DisabledChecked: StoryFn = () => (
-  <Switch isDisabled id="switch-1" checked />
+    <StorySection title="Checked">
+      <Switch {...args} id="switch-checked" checked />
+    </StorySection>
+
+    <StorySection title="With label">
+      <Switch {...args} id="switch-label">
+        Toggle
+      </Switch>
+    </StorySection>
+
+    <StorySection title="With label left">
+      <Switch {...args} id="switch-label-left" direction="row-reverse">
+        Toggle
+      </Switch>
+    </StorySection>
+
+    <StorySection title="Disabled">
+      <Switch isDisabled id="switch-disabled">
+        Toggle
+      </Switch>
+    </StorySection>
+
+    <StorySection title="Disabled, checked">
+      <Switch isDisabled id="switch-disabled-checked" checked />
+    </StorySection>
+  </StoryContainer>
 )
