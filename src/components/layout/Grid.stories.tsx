@@ -1,7 +1,9 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
 import * as React from 'react'
 
+import { Divider } from '../divider'
 import { Text } from '../typography'
+import { Flex } from './Flex'
 import Grid from './Grid'
 
 const meta: Meta = {
@@ -68,56 +70,60 @@ const meta: Meta = {
 
 export default meta
 
+const StorySection: React.FC<{
+  title: string
+  children: React.ReactNode
+}> = ({ title, children }) => (
+  <Flex direction="column" gap="md" width="100%">
+    <Divider width="100%">{title}</Divider>
+    {children}
+  </Flex>
+)
+
+const StoryContainer: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
+  <Flex direction="column" gap="xl">
+    {children}
+  </Flex>
+)
+
+const Cells: React.FC = () => (
+  <>
+    <Text p={4} bg="gray.200">
+      Hello
+    </Text>
+    <Text p={4} bg="gray.200">
+      Hello
+    </Text>
+    <Text p={4} bg="gray.200">
+      Hello
+    </Text>
+  </>
+)
+
 export const Default: StoryFn = () => (
-  <Grid bg="gray.100" p={4} templateColumns={['1fr', '1fr 1fr 1fr']}>
-    <Text p={4} bg="gray.200">
-      Hello
-    </Text>
-    <Text p={4} bg="gray.200">
-      Hello
-    </Text>
-    <Text p={4} bg="gray.200">
-      Hello
-    </Text>
-  </Grid>
+  <StoryContainer>
+    <StorySection title="Default">
+      <Grid bg="gray.100" p={4} templateColumns={['1fr', '1fr 1fr 1fr']}>
+        <Cells />
+      </Grid>
+    </StorySection>
+
+    <StorySection title="With auto fill">
+      <Grid bg="gray.100" p={4} autoFill={{ min: '200px', max: '1fr' }}>
+        <Cells />
+      </Grid>
+    </StorySection>
+
+    <StorySection title="With auto fit">
+      <Grid bg="gray.100" p={4} autoFit={{ min: '200px', max: '1fr' }}>
+        <Cells />
+      </Grid>
+    </StorySection>
+  </StoryContainer>
 )
 
 Default.parameters = {
   controls: { disable: true },
-}
-
-export const WithAutoFitFill: StoryFn<{ mode: 'fit' | 'fill' }> = ({
-  mode = 'fill',
-}) => (
-  <Grid
-    bg="gray.100"
-    p={4}
-    {...(mode === 'fit'
-      ? { autoFit: { min: '200px', max: '1fr' } }
-      : { autoFill: { min: '200px', max: '1fr' } })}
-  >
-    <Text p={4} bg="gray.200">
-      Hello
-    </Text>
-    <Text p={4} bg="gray.200">
-      Hello
-    </Text>
-    <Text p={4} bg="gray.200">
-      Hello
-    </Text>
-  </Grid>
-)
-
-WithAutoFitFill.args = {
-  mode: 'fill',
-}
-
-WithAutoFitFill.argTypes = {
-  mode: {
-    control: {
-      type: 'select',
-      options: ['fit', 'fill'],
-      defaultValue: 'fill',
-    },
-  },
 }

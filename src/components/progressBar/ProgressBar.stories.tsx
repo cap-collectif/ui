@@ -1,6 +1,7 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
 import * as React from 'react'
 
+import { Divider } from '../divider'
 import { Flex } from '../layout'
 import ProgressBar from './ProgressBar'
 
@@ -23,19 +24,36 @@ const meta: Meta = {
 }
 export default meta
 
-export const Default: StoryFn<Args> = ({ ...args }) => (
-  <Flex width="200px">
-    <ProgressBar {...args} />
+const StorySection: React.FC<{
+  title: string
+  children: React.ReactNode
+}> = ({ title, children }) => (
+  <Flex direction="column" gap="md" width="100%" align="flex-start">
+    <Divider width="100%">{title}</Divider>
+    {children}
   </Flex>
 )
 
-export const oneStep: StoryFn<Args> = ({ ...args }) => (
-  <Flex width="200px">
-    <ProgressBar {...args} />
+const StoryContainer: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
+  <Flex direction="column" gap="xl" maxWidth="600px">
+    {children}
   </Flex>
 )
-oneStep.args = {
-  totalSteps: 1,
-  currentStep: 0,
-  color: 'red.500',
-}
+
+export const Default: StoryFn<Args> = ({ ...args }) => (
+  <StoryContainer>
+    <StorySection title="Default">
+      <Flex width="200px">
+        <ProgressBar {...args} />
+      </Flex>
+    </StorySection>
+
+    <StorySection title="One step">
+      <Flex width="200px">
+        <ProgressBar totalSteps={1} currentStep={0} color="red.500" />
+      </Flex>
+    </StorySection>
+  </StoryContainer>
+)
