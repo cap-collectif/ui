@@ -1,6 +1,11 @@
 name: 'Chromatic'
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  # Each merge on master refreshes the baseline, otherwise PRs keep being
+  # compared with an outdated build
+  push:
+    branches: [master]
 
 jobs:
   chromatic-deployment:
@@ -21,3 +26,5 @@ jobs:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           exitZeroOnChanges: true
           onlyChanged: true
+          # Changes merged on master were already reviewed in their PR
+          autoAcceptChanges: master
