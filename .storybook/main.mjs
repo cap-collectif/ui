@@ -1,4 +1,7 @@
-const path = require('path')
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 const EXLUDED_DOCGEN_PROPS = [
   'as',
@@ -54,7 +57,7 @@ const EXLUDED_DOCGEN_PROPS = [
 
 const ALLOWED_DOCGEN_NODE_MODULES = []
 
-module.exports = {
+export default {
   framework: {
     name: '@storybook/react-webpack5',
     options: {},
