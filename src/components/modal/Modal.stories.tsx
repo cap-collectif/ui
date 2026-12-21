@@ -1,5 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
 import * as React from 'react'
+import { fn } from 'storybook/test'
 
 import { Button } from '../button'
 import { FormControl, FormErrorMessage, FormLabel, Input } from '../form'
@@ -16,6 +17,8 @@ const meta: Meta<ModalProps> = {
   args: {
     disclosure: <Button>Click me</Button>,
     size: CapUIModalSize.Md,
+    onOpen: fn(),
+    onClose: fn(),
   },
   argTypes: {
     disclosure: {
@@ -366,11 +369,7 @@ Mobile.args = {
   size: undefined,
   fullSizeOnMobile: false,
 }
-Mobile.parameters = {
-  viewport: {
-    defaultViewport: 'mobile1',
-  },
-}
+Mobile.globals = { viewport: { value: 'mobile1' } }
 export const MobileFullPage: StoryFn<ModalProps> = args => (
   <Modal {...args}>
     {({ hide }) => (
@@ -406,8 +405,4 @@ MobileFullPage.args = {
   fullSizeOnMobile: true,
   size: undefined,
 }
-MobileFullPage.parameters = {
-  viewport: {
-    defaultViewport: 'mobile1',
-  },
-}
+MobileFullPage.globals = { viewport: { value: 'mobile1' } }

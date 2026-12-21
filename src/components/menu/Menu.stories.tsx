@@ -1,5 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
 import * as React from 'react'
+import { fn } from 'storybook/test'
 
 import { Avatar } from '../avatar'
 import Button from '../button/Button'
@@ -15,6 +16,7 @@ const meta: Meta = {
   component: Menu,
   args: {
     disclosure: <Button>Filters</Button>,
+    onChange: fn(),
   },
   argTypes: {
     disclosure: {

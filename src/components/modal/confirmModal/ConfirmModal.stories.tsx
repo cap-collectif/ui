@@ -1,5 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
 import * as React from 'react'
+import { fn } from 'storybook/test'
 
 import { Button } from '../../button'
 import { CapUIIcon } from '../../icon'
@@ -16,6 +17,10 @@ const meta: Meta<ConfirmModalProps> = {
     disclosure: <Button>Click me</Button>,
     size: CapUIModalSize.Md,
     ariaLabel: 'Genshin Impact',
+    onConfirm: fn(),
+    onCancel: fn(),
+    onOpen: fn(),
+    onClose: fn(),
   },
   argTypes: {
     disclosure: {
@@ -143,8 +148,4 @@ export const Mobile: StoryFn<ConfirmModalProps> = args => (
     <GenshinModal {...args} withPromisesCallbacks />
   </Flex>
 )
-Mobile.parameters = {
-  viewport: {
-    defaultViewport: 'mobile1',
-  },
-}
+Mobile.globals = { viewport: { value: 'mobile1' } }

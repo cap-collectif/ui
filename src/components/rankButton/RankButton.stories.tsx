@@ -1,5 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
 import * as React from 'react'
+import { fn } from 'storybook/test'
 
 import { Divider } from '../divider'
 import { Flex } from '../layout/Flex'
@@ -10,6 +11,8 @@ const meta: Meta = {
   component: RankButton,
   args: {
     label: '+3 Points',
+    onLeftIconClick: fn(),
+    onRightIconClick: fn(),
   },
   parameters: {
     controls: { expanded: true },

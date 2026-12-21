@@ -1,6 +1,7 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
 import * as React from 'react'
 import { DropEvent, ErrorCode, FileRejection } from 'react-dropzone'
+import { fn } from 'storybook/test'
 
 import {
   largeThumbnail,
@@ -64,6 +65,10 @@ const meta: Meta = {
       console.log(acceptedFiles, fileRejections, event)
     },
     required: false,
+    onRemove: fn(),
+    onDropAccepted: fn(),
+    onDropRejected: fn(),
+    onFileDialogCancel: fn(),
   },
   parameters: {
     controls: { expanded: true },

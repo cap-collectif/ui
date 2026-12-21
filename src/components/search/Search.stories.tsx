@@ -1,5 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
 import * as React from 'react'
+import { fn } from 'storybook/test'
 
 import { Button } from '../button'
 import { Divider } from '../divider'
@@ -18,6 +19,8 @@ const meta: Meta = {
   component: Search,
   args: {
     placeholder: 'Placeholder...',
+    onChange: fn(),
+    onSelect: fn(),
   },
   argTypes: { variantSize: { control: 'select', options: ['sm', 'md'] } },
   parameters: {
