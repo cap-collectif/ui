@@ -1,5 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
 import * as React from 'react'
+import { fn } from 'storybook/test'
 
 import { Box } from '../../box/Box'
 import { Divider } from '../../divider'
@@ -27,6 +28,7 @@ const meta: Meta = {
     isRequired: false,
     isInvalid: false,
     errorMessage: 'Error info.',
+    onChange: fn(),
   },
   argTypes: { variantSize: { control: 'select', options: ['sm', 'md'] } },
   parameters: {

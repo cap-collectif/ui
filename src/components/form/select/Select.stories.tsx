@@ -1,5 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
 import * as React from 'react'
+import { fn } from 'storybook/test'
 
 import { Divider } from '../../divider'
 import { CapUIIcon, Icon } from '../../icon'
@@ -35,6 +36,7 @@ const meta: Meta = {
     isInvalid: false,
     isMulti: false,
     isDisabled: false,
+    onChange: fn(),
   },
   argTypes: {
     menuIsOpen: {

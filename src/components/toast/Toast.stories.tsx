@@ -1,5 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
 import * as React from 'react'
+import { fn } from 'storybook/test'
 
 import Button from '../button/Button'
 import { Divider } from '../divider'
@@ -10,13 +11,12 @@ import { clearToasts, toast, Toast, ToastProps } from './index'
 const meta: Meta = {
   title: 'Library/Toast',
   component: Toast,
-  args: {},
+  args: {
+    onClose: fn(),
+  },
   argTypes: {
     id: {
       control: { disable: true },
-    },
-    position: {
-      defaultValue: 'top',
     },
   },
   parameters: {
