@@ -1,8 +1,9 @@
 import { Meta, StoryFn } from '@storybook/react-webpack5'
-import { useState } from 'react'
+import * as React from 'react'
 
 import * as Icons from '../../assets/icons'
 import { Box } from '../box'
+import { Divider } from '../divider'
 import { Input } from '../form/input'
 import { Flex, Grid } from '../layout'
 import { Text } from '../typography'
@@ -40,16 +41,34 @@ const meta: Meta<typeof Icon> = {
 
 export default meta
 
+const StorySection: React.FC<{
+  title: string
+  children: React.ReactNode
+}> = ({ title, children }) => (
+  <Flex direction="column" gap="md" width="100%">
+    <Divider width="100%">{title}</Divider>
+    {children}
+  </Flex>
+)
+
+const StoryContainer: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
+  <Flex direction="column" gap="xl">
+    {children}
+  </Flex>
+)
+
 export const Default: StoryFn<Args> = ({ color }) => {
-  const [search, setSearch] = useState('')
+  const [search, setSearch] = React.useState('')
 
   const filteredIcons = listIconName.filter(icon =>
     icon.toLowerCase().includes(search.toLowerCase()),
   )
 
   return (
-    <>
-      <Box mb={4}>
+    <StoryContainer>
+      <Box>
         <Input
           type="text"
           placeholder="Rechercher une icône..."
@@ -59,34 +78,37 @@ export const Default: StoryFn<Args> = ({ color }) => {
           maxWidth="100%"
         />
       </Box>
-      <Flex gridGap={6} flexWrap="wrap">
-        {filteredIcons.map(icon => (
-          <Flex key={icon} direction="column" align="center">
-            <Icon name={icon} size={CapUIIconSize.Lg} color={color} />
-            <Text>{icon}</Text>
-          </Flex>
-        ))}
-      </Flex>
-    </>
-  )
-}
 
-export const WithSize: StoryFn<Args> = ({ color }) => (
-  <Grid gridGap={6} templateColumns={['1fr 1fr 1fr 1fr']}>
-    {listIconName.map(icon => (
-      <Flex key={icon} borderRadius="normal" direction="column">
-        <Flex direction="row">
-          {listIconSize.map(size => (
-            <Icon
-              key={`${icon}-${size}`}
-              name={icon}
-              size={size}
-              color={color}
-            />
+      <StorySection title="Default">
+        <Flex gridGap={6} flexWrap="wrap">
+          {filteredIcons.map(icon => (
+            <Flex key={icon} direction="column" align="center">
+              <Icon name={icon} size={CapUIIconSize.Lg} color={color} />
+              <Text>{icon}</Text>
+            </Flex>
           ))}
         </Flex>
-        <Text>{icon}</Text>
-      </Flex>
-    ))}
-  </Grid>
-)
+      </StorySection>
+
+      <StorySection title="With size">
+        <Grid gridGap={6} templateColumns={['1fr 1fr 1fr 1fr']}>
+          {filteredIcons.map(icon => (
+            <Flex key={icon} borderRadius="normal" direction="column">
+              <Flex direction="row">
+                {listIconSize.map(size => (
+                  <Icon
+                    key={`${icon}-${size}`}
+                    name={icon}
+                    size={size}
+                    color={color}
+                  />
+                ))}
+              </Flex>
+              <Text>{icon}</Text>
+            </Flex>
+          ))}
+        </Grid>
+      </StorySection>
+    </StoryContainer>
+  )
+}

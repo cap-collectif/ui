@@ -3,6 +3,7 @@ import React from 'react'
 import { fn } from 'storybook/test'
 
 import { Button } from '../button'
+import { Divider } from '../divider'
 import { CapUIIcon, Icon } from '../icon'
 import { Flex } from '../layout'
 import { Link } from '../link'
@@ -20,7 +21,26 @@ const meta: Meta<TabBarProps> = {
 }
 
 export default meta
-const Template: StoryFn<TabBarProps> = args => {
+
+const StorySection: React.FC<{
+  title: string
+  children: React.ReactNode
+}> = ({ title, children }) => (
+  <Flex direction="column" gap="md" width="100%">
+    <Divider width="100%">{title}</Divider>
+    {children}
+  </Flex>
+)
+
+const StoryContainer: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
+  <Flex direction="column" gap="xl">
+    {children}
+  </Flex>
+)
+
+const DefaultTabBar: React.FC<TabBarProps> = args => {
   return (
     // `key`: remount when `defaultTab` changes, it is only read on mount
     <TabBar aria-label="Équipe" key={args.defaultTab} {...args}>
@@ -52,28 +72,7 @@ const Template: StoryFn<TabBarProps> = args => {
 
 const tabIds = ['agui', 'myriam', 'alex']
 
-export const Default = Template.bind({})
-Default.args = {
-  defaultTab: 'agui',
-  activationMode: 'automatic',
-  keepMounted: false,
-}
-Default.argTypes = {
-  defaultTab: { control: 'select', options: tabIds },
-  // Controlled mode: the selection only follows this control, clicks are
-  // reported in the Actions panel through `onChange`
-  selectedTab: {
-    control: 'select',
-    options: ['(uncontrolled)', ...tabIds],
-    mapping: { '(uncontrolled)': undefined },
-  },
-  activationMode: {
-    control: 'inline-radio',
-    options: ['automatic', 'manual'],
-  },
-}
-
-export const WithSideContent: StoryFn<TabBarProps> = args => {
+const TabBarWithSideContent: React.FC<TabBarProps> = args => {
   return (
     <TabBar
       aria-label="Équipe"
@@ -117,4 +116,36 @@ export const WithSideContent: StoryFn<TabBarProps> = args => {
       />
     </TabBar>
   )
+}
+
+export const Default: StoryFn<TabBarProps> = args => (
+  <StoryContainer>
+    <StorySection title="Default">
+      <DefaultTabBar {...args} />
+    </StorySection>
+
+    <StorySection title="With side content">
+      <TabBarWithSideContent {...args} />
+    </StorySection>
+  </StoryContainer>
+)
+
+Default.args = {
+  defaultTab: 'agui',
+  activationMode: 'automatic',
+  keepMounted: false,
+}
+Default.argTypes = {
+  defaultTab: { control: 'select', options: tabIds },
+  // Controlled mode: the selection only follows this control, clicks are
+  // reported in the Actions panel through `onChange`
+  selectedTab: {
+    control: 'select',
+    options: ['(uncontrolled)', ...tabIds],
+    mapping: { '(uncontrolled)': undefined },
+  },
+  activationMode: {
+    control: 'inline-radio',
+    options: ['automatic', 'manual'],
+  },
 }

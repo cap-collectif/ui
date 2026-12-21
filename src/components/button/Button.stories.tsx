@@ -1,9 +1,11 @@
-import React from 'react'
 import { Meta, StoryFn } from '@storybook/react-webpack5'
+import React from 'react'
 
 import { SPACING } from '../../styles/theme'
 import { Box } from '../box'
+import { Divider } from '../divider'
 import { CapUIIcon } from '../icon'
+import { Flex } from '../layout/Flex'
 import Button, { ButtonProps } from './Button'
 
 const ICONS = Object.values(CapUIIcon).sort()
@@ -33,12 +35,31 @@ const meta: Meta = {
 
 export default meta
 
-const Template: StoryFn<ButtonProps & { backgroundColor?: string }> = ({ backgroundColor = 'neutral-gray.lighter', ...args }) => (
+const StorySection: React.FC<{
+  title: string
+  children: React.ReactNode
+}> = ({ title, children }) => (
+  <Flex direction="column" gap="md" flex="1" minWidth="200px">
+    <Divider width="100%">{title}</Divider>
+    {children}
+  </Flex>
+)
+
+const StoryContainer: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => (
+  <Flex gap="md" wrap="wrap">
+    {children}
+  </Flex>
+)
+
+const ButtonVariant = ({
+  wrapperBackgroundColor = 'neutral-gray.lighter',
+  ...args
+}: ButtonProps & { wrapperBackgroundColor?: string }) => (
   <Box
-    backgroundColor={backgroundColor}
-    width={'50vw'}
-    height={'100%'}
-    m={'auto'}
+    backgroundColor={wrapperBackgroundColor}
+    width="100%"
     p={'5%'}
     display={'flex'}
     flexDirection={'column'}
@@ -63,17 +84,26 @@ const Template: StoryFn<ButtonProps & { backgroundColor?: string }> = ({ backgro
   </Box>
 )
 
-export const Primary = Template.bind({})
-Primary.args = { variant: 'primary' }
+export const Default: StoryFn<ButtonProps> = args => (
+  <StoryContainer>
+    <StorySection title="Primary">
+      <ButtonVariant {...args} variant="primary" />
+    </StorySection>
 
-export const Secondary = Template.bind({})
-Secondary.args = { variant: 'secondary' }
+    <StorySection title="Secondary">
+      <ButtonVariant {...args} variant="secondary" />
+    </StorySection>
 
-export const Tertiary = Template.bind({})
-Tertiary.args = { variant: 'tertiary' }
+    <StorySection title="Tertiary">
+      <ButtonVariant {...args} variant="tertiary" />
+    </StorySection>
 
-export const Link = Template.bind({})
-Link.args = { variant: 'link' }
+    <StorySection title="Link">
+      <ButtonVariant {...args} variant="link" />
+    </StorySection>
 
-export const Loading = Template.bind({})
-Loading.args = { isLoading: true, backgroundColor: 'white' }
+    <StorySection title="Loading">
+      <ButtonVariant {...args} isLoading wrapperBackgroundColor="white" />
+    </StorySection>
+  </StoryContainer>
+)
