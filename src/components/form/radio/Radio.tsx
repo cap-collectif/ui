@@ -74,7 +74,7 @@ export const Radio: React.FC<RadioProps> = React.forwardRef<
           fontSize={CapUIFontSize.BodyRegular}
           color={inputProps.disabled ? 'text.disable' : 'text.primary'}
           lineHeight={CapUILineHeight.M}
-          sx={labelTextStyles()}
+          sx={labelTextStyles(!inputProps.disabled)}
         >
           {children}
         </Text>

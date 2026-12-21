@@ -19,6 +19,7 @@ import { boxStyles } from './Checkbox.style'
 export interface CheckboxProps extends PolymorphicBoxProps<'input'> {
   readonly isDisabled?: boolean
   readonly isInvalid?: boolean
+  readonly isReadonly?: boolean
   readonly variantSize?: CapInputSize
   readonly id: string
   readonly direction?: FlexProps['direction']
@@ -30,6 +31,19 @@ export const Checkbox: React.FC<CheckboxProps> = React.forwardRef<
 >(({ className, id, children, direction = 'row', ...props }, ref) => {
   const inputProps = useFormControl<HTMLInputElement>(props)
   const { colors } = useTheme()
+  const isReadonly = !!inputProps.readOnly && !inputProps.disabled
+
+  // The HTML `readonly` attribute has no effect on a checkbox: block the change ourselves.
+  // Clicking (or pressing space) toggles the box before handlers run; preventing the click
+  // reverts it, and the consumer's onChange must not be called.
+  const readonlyProps = isReadonly
+    ? {
+        'aria-readonly': true,
+        onClick: (event: React.MouseEvent<HTMLInputElement>) =>
+          event.preventDefault(),
+        onChange: () => {},
+      }
+    : {}
 
   return (
     <Flex
@@ -53,6 +67,7 @@ export const Checkbox: React.FC<CheckboxProps> = React.forwardRef<
           as="input"
           {...props}
           {...inputProps}
+          {...readonlyProps}
           type="checkbox"
           className="cap-checkbox__input"
           width={0}
@@ -71,7 +86,7 @@ export const Checkbox: React.FC<CheckboxProps> = React.forwardRef<
           fontSize={CapUIFontSize.BodyRegular}
           color={inputProps.disabled ? 'text.disable' : 'text.primary'}
           lineHeight={CapUILineHeight.M}
-          sx={labelTextStyles()}
+          sx={labelTextStyles(!inputProps.disabled && !isReadonly)}
         >
           {children}
         </Text>
