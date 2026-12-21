@@ -103,5 +103,23 @@ export const Default: StoryFn<Args> = ({ errorMessage, ...args }) => (
         Try to uncheck me
       </Checkbox>
     </StorySection>
+
+    <StorySection title="Readonly">
+      <Checkbox isReadonly id="checkbox-readonly">
+        Try to check me
+      </Checkbox>
+      <Checkbox isReadonly id="checkbox-readonly-checked" defaultChecked>
+        Try to uncheck me
+      </Checkbox>
+    </StorySection>
+
+    <StorySection title="Readonly, from a FormControl">
+      <FormControl {...args} isReadonly>
+        <FormLabel label="User selection" />
+        <Checkbox id="checkbox-readonly-form-control" defaultChecked>
+          Try to uncheck me
+        </Checkbox>
+      </FormControl>
+    </StorySection>
   </StoryContainer>
 )

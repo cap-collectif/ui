@@ -67,7 +67,7 @@ export const Switch: React.FC<SwitchProps> = React.forwardRef<
           fontSize={CapUIFontSize.BodyRegular}
           lineHeight={CapUILineHeight.M}
           color={inputProps.disabled ? 'text.disable' : 'text.primary'}
-          sx={labelTextStyles()}
+          sx={labelTextStyles(!inputProps.disabled)}
         >
           {children}
         </Text>

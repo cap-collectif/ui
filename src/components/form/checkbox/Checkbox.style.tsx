@@ -46,6 +46,16 @@ export const boxStyles = (colors: Colors): SystemStyleObject => ({
     borderColor: 'checkbox.default.border.invalid',
   },
 
+  '.cap-checkbox__input[aria-readonly="true"] + &': {
+    bg: 'checkbox.default.background.readonly',
+    borderColor: 'checkbox.default.border.readonly',
+    cursor: 'default',
+  },
+
+  '.cap-checkbox__input[aria-readonly="true"] + &:before': {
+    color: 'checkbox.default.icon.readonly',
+  },
+
   '.cap-checkbox__input:disabled + &': {
     bg: 'checkbox.default.background.disable',
     borderColor: 'checkbox.default.border.disable',
