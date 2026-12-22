@@ -234,10 +234,18 @@ export const Modal: React.FC<ModalProps> & SubComponents = ({
         // Without a portal, the dialog renders next to the disclosure, in the
         // same parent. Out of the flow, it gets no gap or spacing margin there,
         // so the buttons around the disclosure don't move when it opens.
+        // It covers the screen like the overlay inside it: with no offsets,
+        // its empty box would sit where the disclosure is in the unscrolled
+        // page, off screen when the disclosure is low, and Cypress would then
+        // find the dialog hidden.
         style={{
           opacity: 0,
           transition: 'all 0.2s',
           position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
           zIndex: dialogZIndex,
         }}
       >
