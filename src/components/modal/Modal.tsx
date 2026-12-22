@@ -217,10 +217,13 @@ export const Modal: React.FC<ModalProps> & SubComponents = ({
         hideOnEscape={hideOnEsc}
         preventBodyScroll={preventBodyScroll}
         unmountOnHide
+        // Without a portal, the dialog renders next to the disclosure, in the
+        // same parent. Out of the flow, it gets no gap or spacing margin there,
+        // so the buttons around the disclosure don't move when it opens.
         style={{
           opacity: 0,
           transition: 'all 0.2s',
-          position: 'relative',
+          position: 'fixed',
           zIndex: dialogZIndex,
         }}
       >
