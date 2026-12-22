@@ -1,3 +1,4 @@
+import { AnimatePresence } from 'framer-motion'
 import * as React from 'react'
 
 import { Modal, ModalProps } from '../modal'
@@ -57,11 +58,17 @@ const MultiStepModal: React.FC<MultiStepModalProps> & SubComponents = ({
   return (
     <Modal {...rest} onClose={handleOnClose}>
       {modalProps => (
-        <MultiStepModalContext.Provider
-          value={{ ...modalProps, ...contextValue }}
-        >
-          {children ? React.Children.toArray(children)[currentStep] : null}
-        </MultiStepModalContext.Provider>
+        // Each step unmounts as a whole: AnimatePresence keeps the previous one
+        // until the exit animation of MultiStepModal.Body has played. The
+        // provider is keyed so that the leaving step keeps its own context.
+        <AnimatePresence mode="wait" custom={direction}>
+          <MultiStepModalContext.Provider
+            key={currentStep}
+            value={{ ...modalProps, ...contextValue }}
+          >
+            {children ? React.Children.toArray(children)[currentStep] : null}
+          </MultiStepModalContext.Provider>
+        </AnimatePresence>
       )}
     </Modal>
   )

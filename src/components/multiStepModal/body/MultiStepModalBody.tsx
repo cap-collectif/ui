@@ -30,12 +30,11 @@ const MultiStepModalBody: React.FC<MultiStepModalBodyProps> = ({
   children,
   ...rest
 }) => {
-  const { currentStep, direction } = useMultiStepModal()
+  const { direction } = useMultiStepModal()
 
   return (
     <ModalBody overflowX="hidden" {...rest}>
       <Content
-        key={currentStep}
         variants={variants}
         custom={direction}
         initial="enter"

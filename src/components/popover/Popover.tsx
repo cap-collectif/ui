@@ -6,6 +6,7 @@ import {
   PopoverProvider,
   PopoverProviderProps,
   usePopoverStore,
+  useStoreState,
 } from '@ariakit/react'
 import cn from 'classnames'
 import {
@@ -95,6 +96,9 @@ export const Popover: React.FC<any> & SubComponents = ({
     baseId,
     ...options,
   })
+  // Rendering the popover only while it is mounted lets AnimatePresence play
+  // the exit animation, and `alwaysVisible` keeps it visible meanwhile.
+  const mounted = useStoreState(popover, 'mounted')
 
   return (
     <PopoverProvider>
@@ -114,38 +118,47 @@ export const Popover: React.FC<any> & SubComponents = ({
           {React.cloneElement(disclosure)}
         </PopoverDisclosure>
         <AnimatePresence>
-          <AriakitPopover
-            tabIndex={0}
-            {...popoverProps}
-            {...placement}
-            style={{ zIndex: (props?.zIndex as number) ?? ZINDEX['popover'] }}
-            store={popover}
-            unmountOnHide
-          >
-            <ContainerAnimate
-              direction="column"
-              p="md"
-              bg="popover.background"
-              borderRadius="popover"
-              boxShadow="medium"
-              width="350px"
-              maxWidth="350px"
-              initial={{
-                opacity: 0,
-                scale: 0.9,
-                ...getOriginPosition(placement),
+          {mounted && (
+            <AriakitPopover
+              tabIndex={0}
+              {...popoverProps}
+              {...placement}
+              style={{
+                zIndex: (props?.zIndex as number) ?? ZINDEX['popover'],
               }}
-              animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
-              transition={{ duration: 0.15, ease: 'easeInOut' }}
-              className={cn('cap-popover', className)}
-              {...props}
+              store={popover}
+              alwaysVisible
             >
-              <PopoverArrow style={{ fill: colors.popover.background }} />
-              {typeof children === 'function'
-                ? children({ closePopover: popover.hide })
-                : children}
-            </ContainerAnimate>
-          </AriakitPopover>
+              <ContainerAnimate
+                direction="column"
+                p="md"
+                bg="popover.background"
+                borderRadius="popover"
+                boxShadow="medium"
+                width="350px"
+                maxWidth="350px"
+                initial={{
+                  opacity: 0,
+                  scale: 0.9,
+                  ...getOriginPosition(placement),
+                }}
+                animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
+                exit={{
+                  opacity: 0,
+                  scale: 0.9,
+                  ...getOriginPosition(placement),
+                }}
+                transition={{ duration: 0.15, ease: 'easeInOut' }}
+                className={cn('cap-popover', className)}
+                {...props}
+              >
+                <PopoverArrow style={{ fill: colors.popover.background }} />
+                {typeof children === 'function'
+                  ? children({ closePopover: popover.hide })
+                  : children}
+              </ContainerAnimate>
+            </AriakitPopover>
+          )}
         </AnimatePresence>
       </Box>
     </PopoverProvider>

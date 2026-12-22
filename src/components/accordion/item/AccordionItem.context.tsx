@@ -5,6 +5,7 @@ export type Context = {
   toggleOpen: () => void
   id: string
   styleState: string
+  onPanelExitComplete: () => void
 }
 
 export const AccordionItemContext = React.createContext<Context>({
@@ -12,6 +13,7 @@ export const AccordionItemContext = React.createContext<Context>({
   toggleOpen: () => undefined,
   id: '',
   styleState: '',
+  onPanelExitComplete: () => undefined,
 })
 
 export const useAccordionItem = (): Context => {
