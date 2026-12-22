@@ -18,15 +18,17 @@ const AccordionItem: React.FC<AccordionItemProps> = ({
   className,
   ...props
 }) => {
-  const {
-    updateAccordions,
-    accordions,
-    color,
-    accordionId,
-    disabled,
-    allowMultiple,
-  } = useAccordion()
-  const isOpen = accordions[id]
+  const { updateAccordions, accordions, color, disabled } = useAccordion()
+  const isOpen = !!accordions[id]
+
+  // A closed <details> hides its content right away: it stays open until the
+  // panel has played its exit animation
+  const [isDetailsOpen, setIsDetailsOpen] = React.useState(isOpen)
+  if (isOpen && !isDetailsOpen) setIsDetailsOpen(true)
+
+  const onPanelExitComplete = React.useCallback(() => {
+    if (!isOpen) setIsDetailsOpen(false)
+  }, [isOpen])
 
   const styleState = disabled ? 'disable' : isOpen ? 'active' : 'default'
 
@@ -36,8 +38,9 @@ const AccordionItem: React.FC<AccordionItemProps> = ({
       toggleOpen: () => updateAccordions(id),
       id,
       styleState,
+      onPanelExitComplete,
     }),
-    [isOpen, id, updateAccordions, styleState],
+    [isOpen, id, updateAccordions, styleState, onPanelExitComplete],
   )
 
   const borders: Record<CapUIAccordionColorType, { border: string }> = {
@@ -53,8 +56,7 @@ const AccordionItem: React.FC<AccordionItemProps> = ({
     <AccordionItemContext.Provider value={context}>
       <Box
         id={id}
-        open={isOpen}
-        name={!allowMultiple ? `accordion-${accordionId}` : id}
+        open={isDetailsOpen}
         as={'details'}
         bg={`accordion.${color}.background.${styleState}`}
         className={cn('cap-accordion__item', className)}

@@ -28,7 +28,7 @@ const AccordionPanel: React.FC<AccordionPanelProps> = ({
   className,
   ...props
 }) => {
-  const { open, id } = useAccordionItem()
+  const { open, id, onPanelExitComplete } = useAccordionItem()
   const { color, size } = useAccordion()
 
   const sizes: Record<
@@ -48,7 +48,7 @@ const AccordionPanel: React.FC<AccordionPanelProps> = ({
   }
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" onExitComplete={onPanelExitComplete}>
       {open && (
         <ContainerAnimate
           direction="column"
