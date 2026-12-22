@@ -118,8 +118,12 @@ const ModalAnimation = createGlobalStyle`
     opacity: 1 !important;
   }
 
-  .cap-modal-dialog[data-enter] .cap-modal {
-    transform: translateY(0) !important;
+  /* End on none, not translateY(0): any transform makes the open modal the
+     containing block of the fixed elements inside it, so the overlay of a
+     nested modal would only cover this modal and be clipped by it. The child
+     combinators keep this rule off the nested modal, which has its own. */
+  .cap-modal-dialog[data-enter] > .cap-modal__overlay > .cap-modal {
+    transform: none !important;
   }
 `
 
@@ -144,9 +148,19 @@ export const Modal: React.FC<ModalProps> & SubComponents = ({
   zIndex,
   alwaysOpenInPortal,
   forceModalDialogToFalse,
+  style,
   ...props
 }: ModalProps) => {
   const isMobile = useIsMobile()
+  // A Flex with `spacing` resets the margins of its first child with an inline
+  // style. A Modal is not laid out in that row (its disclosure is), so these
+  // margins must not reach the modal box, where they would remove its top
+  // margin. The rest of the style still applies to the box.
+  const modalStyle = style && {
+    ...style,
+    marginLeft: undefined,
+    marginTop: undefined,
+  }
   const isControlled = controlledShow !== undefined
   const firstMount = React.useRef(true)
   const dialogZIndex = typeof zIndex === 'number' ? zIndex : ZINDEX.overlay
@@ -267,6 +281,7 @@ export const Modal: React.FC<ModalProps> & SubComponents = ({
                 transform: 'translateY(-30px)',
               }}
               {...props}
+              style={modalStyle}
             >
               {typeof children === 'function' ? children(context) : children}
             </ModalInner>
