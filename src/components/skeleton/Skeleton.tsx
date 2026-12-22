@@ -1,4 +1,9 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import {
+  AnimatePresence,
+  AnimationProps,
+  MotionProps,
+  motion,
+} from 'framer-motion'
 import * as React from 'react'
 
 import { LAYOUT_TRANSITION_SPRING } from '../../styles/modules/variables'
@@ -17,7 +22,13 @@ type SubComponents = {
   Circle: typeof SkeletonCircle
 }
 
-const SkeletonInner = motion(Box)
+type SkeletonInnerType = React.FC<
+  Omit<BoxProps, 'placeholder'> &
+    AnimationProps &
+    Pick<MotionProps, 'initial'>
+>
+
+const SkeletonInner = motion.create(Box) as SkeletonInnerType
 
 export const Skeleton: React.FC<SkeletonProps> & SubComponents = ({
   isLoaded = false,

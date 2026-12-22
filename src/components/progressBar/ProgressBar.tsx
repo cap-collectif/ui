@@ -7,7 +7,7 @@ import { ease } from '../../utils/motion'
 import { Box } from '../box'
 import { Flex, FlexProps } from '../layout'
 
-const ItemFillProgressBar = motion(Box)
+const ItemFillProgressBar = motion.create(Box)
 
 const variants = {
   empty: { width: 0 },

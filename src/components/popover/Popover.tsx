@@ -51,7 +51,7 @@ type ContainerAnimateType = React.FC<
   AnimationProps & Pick<MotionProps, 'initial'> & FlexProps
 >
 
-const ContainerAnimate = motion(Flex) as ContainerAnimateType
+const ContainerAnimate = motion.create(Flex) as ContainerAnimateType
 
 const getGutter = (placement: PopoverProps['placement']): number => {
   switch (placement) {

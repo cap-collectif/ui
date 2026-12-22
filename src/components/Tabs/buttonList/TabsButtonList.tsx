@@ -1,5 +1,4 @@
 import { TabList as BaseTabList } from '@ariakit/react'
-import { AnimatePresence } from 'framer-motion'
 import * as React from 'react'
 import { FlexboxProps } from 'styled-system'
 
@@ -18,22 +17,20 @@ const TabsButtonList: React.FC<TabsButtonListProps> = ({
 }) => {
   const { tabs } = useTabs()
   return (
-    <AnimatePresence>
-      <BaseTabList
-        aria-label={ariaLabel}
-        render={
-          <Box
-            display="flex"
-            textAlign="center"
-            justifyContent="spaceBetween"
-            {...props}
-          />
-        }
-        store={tabs}
-      >
-        {children}
-      </BaseTabList>
-    </AnimatePresence>
+    <BaseTabList
+      aria-label={ariaLabel}
+      render={
+        <Box
+          display="flex"
+          textAlign="center"
+          justifyContent="spaceBetween"
+          {...props}
+        />
+      }
+      store={tabs}
+    >
+      {children}
+    </BaseTabList>
   )
 }
 TabsButtonList.displayName = 'ButtonList'

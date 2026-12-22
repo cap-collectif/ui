@@ -21,7 +21,7 @@ type ContainerAnimateType = React.FC<
   FlexProps & AnimationProps & Pick<MotionProps, 'initial'>
 >
 
-const ContainerAnimate = motion(Flex) as ContainerAnimateType
+const ContainerAnimate = motion.create(Flex) as ContainerAnimateType
 
 const AccordionPanel: React.FC<AccordionPanelProps> = ({
   children,
@@ -48,7 +48,7 @@ const AccordionPanel: React.FC<AccordionPanelProps> = ({
   }
 
   return (
-    <AnimatePresence exitBeforeEnter>
+    <AnimatePresence mode="wait">
       {open && (
         <ContainerAnimate
           direction="column"

@@ -3,9 +3,7 @@ import {
   TabProps as BaseTabProps,
   useStoreState,
 } from '@ariakit/react'
-import { motion } from 'framer-motion'
 import * as React from 'react'
-import styled from 'styled-components'
 
 import {
   CapUIFontSize,
@@ -21,7 +19,6 @@ export interface TabsButtonProps
   extends BoxProps,
     Pick<BaseTabProps, 'disabled' | 'focusable'>,
     Pick<RadioProps, 'labelSx'> {}
-const BorderBox = styled(motion(Box))``
 
 const TabsButton: React.FC<TabsButtonProps> = ({
   children,
@@ -89,14 +86,6 @@ const TabsButton: React.FC<TabsButtonProps> = ({
       >
         {children}
       </Box>
-      {id === currentTabId && (
-        <BorderBox
-          layoutId="tabs-border-box"
-          className="tab--border-box"
-          transition={{ type: 'spring', damping: 30, stiffness: 500 }}
-          position="absolute"
-        />
-      )}
     </BaseTab>
   )
 }

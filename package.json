@@ -29,7 +29,7 @@
   },
   "peerDependencies": {
     "@styled-system/css": "^5.0.0",
-    "framer-motion": ">=4.0.0",
+    "framer-motion": "^11.5.0",
     "moment": "^2.29.1",
     "react": ">=18",
     "styled-components": "^6.1.8"
@@ -80,6 +80,7 @@
     "eslint": "^7.2.8",
     "eslint-config-react-app": "^7.0.1",
     "file-loader": "^6.2.0",
+    "framer-motion": "^11.18.2",
     "husky": "^6.0.0",
     "lint-staged": "^15.5.2",
     "npm-run-all": "^4.1.5",
@@ -126,7 +127,6 @@
     "@styled-system/theme-get": "^5.1.2",
     "classnames": "^2.5.1",
     "deepmerge": "^4.3.1",
-    "framer-motion": "^4.1.17",
     "input-otp": "^1.2.4",
     "react-color": "^2.19.3",
     "react-dates": "^21.8.0",
