@@ -276,6 +276,10 @@ export const Modal: React.FC<ModalProps> & SubComponents = ({
               bg="modal.default.background"
               borderRadius="modal"
               zIndex="modal"
+              // Keeps the modal as the reference of its absolute children now
+              // that it ends with no transform. Mobile already sets `absolute`
+              // and lets props override it, so the key must not be passed there.
+              {...(!isMobile && { position: 'relative' })}
               sx={{
                 transition: 'all 0.2s',
                 transform: 'translateY(-30px)',
