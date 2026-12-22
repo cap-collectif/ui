@@ -11,6 +11,24 @@ To better understand the changelog, here are some legends we use:
 - 🛠 Refactor
 - 💄 Style
 
+## 8.0.0
+
+`2026-12-22`
+
+- 💥 Upgrade `framer-motion` from 4 to 11. It is now a peer dependency only: consumers must install `framer-motion` `^11.5.0`, otherwise CapUI crashes on import [#659](https://github.com/cap-collectif/ui/pull/659)
+- 🆕 `Checkbox` add a readonly state: `isReadonly` prop, also inherited from a readonly `FormControl` [#657](https://github.com/cap-collectif/ui/pull/657)
+- 🐛 `Checkbox`, `Radio` and `Switch` labels no longer show a pointer cursor when disabled [#657](https://github.com/cap-collectif/ui/pull/657)
+- 🐛 `Accordion` add disabled colors to the white variant [#650](https://github.com/cap-collectif/ui/pull/650)
+- 🐛 `Accordion` align the action to the right in the Disabled story [#651](https://github.com/cap-collectif/ui/pull/651)
+- 🐛 `Modal`, `MultiStepModal` and `ConfirmModal` no longer move the buttons next to their disclosure when they open, so `alwaysOpenInPortal` is no longer needed for that [#662](https://github.com/cap-collectif/ui/pull/662)
+- 🐛 `Modal` a modal opened from another modal now covers the whole screen instead of being clipped inside the first one, and a `Modal` placed first in a `Flex` with `spacing` (or a `ButtonGroup`) no longer opens stuck to the top. The open modal no longer keeps a `transform`, so `position: fixed` elements inside it are placed against the screen again [#663](https://github.com/cap-collectif/ui/pull/663)
+- 🐛 `Modal` the `role="dialog"` element now covers the screen like its overlay, so Cypress no longer finds it hidden when the modal opens from a button more than one screen down the page [#664](https://github.com/cap-collectif/ui/pull/664)
+- 🐛 `Accordion`, `Popover` and `MultiStepModal` play their exit animation instead of disappearing at once: the accordion panel closes smoothly, the popover fades out, and the previous step of a multi-step modal slides out [#661](https://github.com/cap-collectif/ui/pull/661)
+- 🛠 Upgrade Storybook from v8 to v11 [#632](https://github.com/cap-collectif/ui/pull/632), [#654](https://github.com/cap-collectif/ui/pull/654) & [#658](https://github.com/cap-collectif/ui/pull/658)
+- 🛠 Upgrade TypeScript from 5.8 to 5.9 [#655](https://github.com/cap-collectif/ui/pull/655)
+- 🛠 Regroup stories to reduce Chromatic snapshot usage [#653](https://github.com/cap-collectif/ui/pull/653) & [#656](https://github.com/cap-collectif/ui/pull/656)
+- 🛠 Refresh the Chromatic baseline on every merge on `master` [#652](https://github.com/cap-collectif/ui/pull/652)
+
 ## 7.1.1
 
 `2026-12-15`
