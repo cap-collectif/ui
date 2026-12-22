@@ -1,10 +1,12 @@
-import { motion } from 'framer-motion'
+import { AnimationProps, motion } from 'framer-motion'
 import * as React from 'react'
 
 import colors from '../../../styles/modules/colors'
 import { Box, BoxProps } from '../../box'
 
-const SkeletonCircleInner = motion(Box)
+type SkeletonCircleInnerType = React.FC<BoxProps & AnimationProps>
+
+const SkeletonCircleInner = motion.create(Box) as SkeletonCircleInnerType
 
 export interface SkeletonCircleProps extends BoxProps {
   animate?: boolean

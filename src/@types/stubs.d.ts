@@ -23,12 +23,3 @@ declare module 'react' {
     PropsWithoutRef<P> & ReactTypings.RefAttributes<T>
   >
 }
-
-declare module 'framer-motion' {
-  import * as FM from 'framer-motion/types'
-
-  export = FM
-  export function AnimatePresence(
-    props: FM.AnimatePresenceProps & { children: React.ReactNode },
-  ): React.ReactNode
-}

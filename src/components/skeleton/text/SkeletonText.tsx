@@ -11,7 +11,7 @@ export interface SkeletonTextProps extends BoxProps {
   size?: 'sm' | 'md' | 'lg'
 }
 
-const SkeletonTextInner = styled(motion(Box))(
+const SkeletonTextInner = styled(motion.create(Box))(
   variant({
     variants: {
       sm: {

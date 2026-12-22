@@ -37,7 +37,7 @@ type StyledProps = {
   variant: ToastProps['variant']
 }
 
-const ToastInner = styled(motion(Box)).attrs<StyledProps>(({ variant }) => ({
+const ToastInner = styled(motion.create(Box)).attrs<StyledProps>(({ variant }) => ({
   m: 'xs',
   p: 'md',
   borderRadius: 'xxs',

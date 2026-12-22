@@ -6,7 +6,7 @@ import { Box } from '../../box'
 import { Flex } from '../../layout'
 import { DIRECTION, useMultiStepModal } from '../MultiStepModal.context'
 
-const ItemFillProgressBar = motion(Box)
+const ItemFillProgressBar = motion.create(Box)
 
 const variants = {
   empty: { width: 0 },

@@ -24,7 +24,7 @@ const variants = {
   }),
 }
 
-const Content = motion(Box)
+const Content = motion.create(Box)
 
 const MultiStepModalBody: React.FC<MultiStepModalBodyProps> = ({
   children,

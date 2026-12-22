@@ -9,7 +9,7 @@ import { Box } from '../box/Box'
 import { UIEvents } from './enums'
 import { Emitter, ToastProps, Toast } from './index'
 
-const ToastWrapper = styled(motion(Box)).attrs({
+const ToastWrapper = styled(motion.create(Box)).attrs({
   width: ['100%', 'auto'],
 })``
 
