@@ -95,7 +95,7 @@
     "styled-components": "^6.1.8",
     "tslib": "^2.8.1",
     "typescript": "5.9.3",
-    "webpack": "^5.104.1",
+    "webpack": "^5.114.5",
     "yarn-audit-fix": "^10.1.1"
   },
   "lint-staged": {
