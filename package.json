@@ -119,7 +119,7 @@
     "@testing-library/jest-dom": "6.9.1"
   },
   "dependencies": {
-    "@ariakit/react": "^0.4.17",
+    "@ariakit/react": "^0.4.46",
     "@atlaskit/pragmatic-drag-and-drop": "^1.7.7",
     "@atlaskit/pragmatic-drag-and-drop-hitbox": "^1.1.0",
     "@styled-system/css": "^5.1.5",
